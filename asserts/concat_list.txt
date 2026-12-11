@@ -1,0 +1,8 @@
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa secen 1.mp4'
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa secen 2.mp4'
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa secen3.mp4'
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa secen 4.mp4'
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa secen 5.mp4'
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa secen 6.mp4'
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa secen 7.mp4'
+file 'C:/Users/mps/.gemini/antigravity-ide/scratch/lalasa-birthday/asserts/lalasa final secen.mp4'

@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 25th Birthday, Babeee! 🎂💗 | 7 Years of Us</title>
+  <meta name="description" content="A magical, interactive 25th birthday surprise website for Babeee celebrating 7 beautiful years of friendship.">
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon-DWym5y_7.svg">
+
+  <!-- Google Fonts: Elegant Serif, Modern Sans, and Handwritten Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Preload Fairytale Splash Screen Images -->
+  <link rel="preload" as="image" href="/assets/fairytale_teddy-BNKgJp40.jpg">
+  <script type="module" crossorigin src="/assets/index-BXrqXzJy.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BzqRjidI.css">
+</head>
+<body>
+  <!-- ======================================================================
+       MAGICAL 25th BIRTHDAY SPLASH SCREEN (Dreamy Pinterest Aesthetic)
+       ====================================================================== -->
+  <aside id="birthdaySplashScreen" class="birthday-splash-screen" role="dialog" aria-modal="true" aria-label="Lalasa's 25th Birthday Fairytale Movie">
+    
+    <!-- Dynamic Cinematic Canvas for Supernova, Butterflies, Balloons, Petals, Fireflies & Confetti -->
+    <canvas id="splashCinemaCanvas" class="splash-cinema-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Minimalist Aesthetic Header -->
+    <header class="splash-top-hud">
+      <!-- Left: Simple Aesthetic Brand Pill -->
+      <div class="hud-brand">
+        <span class="hud-magic-icon" aria-hidden="true">🎀</span>
+        <span class="hud-brand-title handwriting">For Lalasa</span>
+      </div>
+
+      <!-- Center: Minimalist Glowing Story Dots (Zero Numbers) -->
+      <div class="hud-scene-tracker">
+        <div class="scene-milestones" id="sceneMilestones" role="navigation" aria-label="Fairytale Chapters">
+          <button type="button" class="scene-dot active" data-scene="1" title="The Magical Beginning" aria-label="Scene 1: The Magical Beginning"></button>
+          <button type="button" class="scene-dot" data-scene="2" title="The Floating Dream World" aria-label="Scene 2: The Floating Dream World"></button>
+          <button type="button" class="scene-dot" data-scene="3" title="Seven Years of Memories" aria-label="Scene 3: Seven Years of Memories"></button>
+          <button type="button" class="scene-dot" data-scene="4" title="Pure Magic Moments" aria-label="Scene 4: Pure Magic Moments"></button>
+          <button type="button" class="scene-dot" data-scene="5" title="The Garden of Seven Stars" aria-label="Scene 5: The Garden of Seven Stars"></button>
+          <button type="button" class="scene-dot" data-scene="6" title="The Final Surprise" aria-label="Scene 6: The Final Surprise"></button>
+        </div>
+        <div class="scene-label-wrap">
+          <span class="scene-name-tag handwriting" id="sceneNameTag">The Magical Beginning</span>
+        </div>
+      </div>
+
+      <!-- Right: Simple Aesthetic Skip Pill -->
+      <div class="hud-actions">
+        <button type="button" class="splash-skip-btn" id="splashSkipBtn" aria-label="Skip fairytale movie and enter surprises directly">
+          <span>Open Surprises</span>
+          <span class="skip-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Cinematic Stage with 6 Dynamic Scenes -->
+    <div class="splash-cinema-stage">
+      
+      <!-- SCENE 1 — THE MAGICAL BEGINNING (0–15s) -->
+      <div class="cinema-scene scene-1 active" id="cinemaScene1">
+        <div class="scene-center-frame">
+          <div class="opening-wish-glass-card">
+            <span class="opening-wish-pill handwriting">A Special 25th Birthday Wish</span>
+            <h1 class="opening-wish-title">Happy 25th Birthday, <span class="opening-name-glow">Lalasa!</span> 🎂</h1>
+            <p class="opening-wish-message handwriting">
+              May your 25th year sparkle with endless smiles, soft moments, brightest dreams, and all the love in the world, my Babeee!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 2 — THE FLOATING DREAM WORLD (10–20s) -->
+      <div class="cinema-scene scene-2" id="cinemaScene2">
+        <div class="scene-center-frame">
+          <div class="dream-loader-stage">
+            <div class="loader-orbital-ring" aria-hidden="true"></div>
+            <div class="loader-orbital-inner" aria-hidden="true"></div>
+
+            <!-- Custom Animated Pastel Gift Box Loader (No Boxed Image Card) -->
+            <div class="splash-gift-anim" aria-hidden="true">
+              <div class="splash-gift-glow"></div>
+              <div class="splash-gift-lid">
+                <span class="splash-gift-bow">🎀</span>
+                <div class="splash-lid-cap"></div>
+              </div>
+              <div class="splash-gift-box">
+                <div class="splash-ribbon-v"></div>
+                <div class="splash-ribbon-h"></div>
+              </div>
+            </div>
+
+            <div class="loader-pill-status">
+              <span class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="handwriting">Wrapping wishes for Babeee</span>
+            </div>
+          </div>
+
+          <div class="scene-text-card">
+            <h2 class="scene-headline handwriting">Where Every Wish is Wrapped With Love</h2>
+            <p class="scene-description handwriting">Sweet balloons rise, and magical surprises unfold just for you, Babeee...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 3 — THE MEMORY MAGIC (30–45s) -->
+      <div class="cinema-scene scene-3" id="cinemaScene3">
+        <div class="scene-center-frame memory-scene-layout">
+          <div class="memory-stage-grid">
+            <!-- Left Wing: 2 Spaced Polaroids (Zero Overlap) -->
+            <div class="polaroids-wing polaroids-wing-left" aria-hidden="true">
+              <div class="cloud-polaroid cp-left-top">
+                <div class="polaroid-mini-tape"></div>
+                <img src="/assets/bestie%201-CaAE5D3T.png" alt="Memory 1">
+                <span class="handwriting">Year 1</span>
+              </div>
+              <div class="cloud-polaroid cp-left-bottom">
+                <div class="polaroid-mini-tape"></div>
+                <img src="/assets/bestie3-DmRhkTSR.png" alt="Memory 3">
+                <span class="handwriting">Babeee</span>
+              </div>
+            </div>
+
+            <!-- Center Hero: Pixar Teddy Bear Holding Glowing Heart -->
+            <div class="memory-center-col">
+              <div class="teddy-hero-frame">
+                <div class="teddy-glow-circle" aria-hidden="true"></div>
+                <img src="/assets/fairytale_teddy-BNKgJp40.jpg" alt="Pixar-style Cute Fluffy Teddy Bear Holding Glowing Heart" class="teddy-illustration" />
+                <div class="teddy-heart-pulse-glow" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Right Wing: 2 Spaced Polaroids (Zero Overlap) -->
+            <div class="polaroids-wing polaroids-wing-right" aria-hidden="true">
+              <div class="cloud-polaroid cp-right-top">
+                <div class="polaroid-mini-tape"></div>
+                <img src="/assets/bestie2-FXt-d9oN.png" alt="Memory 2">
+                <span class="handwriting">7 Years</span>
+              </div>
+              <div class="cloud-polaroid cp-right-bottom">
+                <div class="polaroid-mini-tape"></div>
+                <img src="/assets/bestie%204-DksVMvRF.png" alt="Memory 4">
+                <span class="handwriting">Forever</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-text-card">
+            <h2 class="scene-headline handwriting">Seven Years of Us, Always in My Heart 🤍</h2>
+            <p class="scene-description handwriting">Through every laugh, every late-night conversation, and every memory, you feel like home, Nana...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4 — PURE MAGIC & SWEET AFFIRMATIONS (45–60s) -->
+      <div class="cinema-scene scene-4" id="cinemaScene4">
+        <div class="scene-center-frame">
+          <div class="countdown-hero-card aesthetic-keepsake-card">
+            <div class="countdown-card-glow" aria-hidden="true"></div>
+            <div class="keepsake-heart-emblem" aria-hidden="true">💗</div>
+            <span class="keepsake-whisper handwriting">25 Magical Years of Lalasa</span>
+            <span class="sr-only" id="countdownHeroDisplay">60</span>
+
+            <!-- Dynamic Revolving Sweet Affirmation Badges -->
+            <div class="countdown-sweet-quote" id="countdownSweetQuote">
+              <span class="quote-text handwriting">"25 Years of Brightening the World with Your Smile"</span>
+            </div>
+          </div>
+          <div class="scene-text-card">
+            <h2 class="scene-headline handwriting">Every Moment Brings Us Closer to Magic...</h2>
+            <p class="scene-description handwriting">Tying silk ribbons, gathering warm wishes, and preparing all your birthday surprises...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 5 — THE BIG REVEAL (40–50s) -->
+      <div class="cinema-scene scene-5" id="cinemaScene5">
+        <div class="scene-center-frame garden-scene-layout">
+          <!-- Celestial 7-Star Heart Loader (No Boxed Image Card) -->
+          <div class="garden-celestial-loader">
+            <div class="celestial-aura-glow" aria-hidden="true"></div>
+            <div class="celestial-spinner-ring" aria-hidden="true"></div>
+            <div class="celestial-dashed-ring" aria-hidden="true"></div>
+
+            <!-- Central Glowing Heart with 7 Orbiting Stars -->
+            <div class="seven-stars-system" aria-hidden="true">
+              <div class="center-radiant-heart">💗</div>
+              <div class="orbiting-star s1" style="--angle: 0deg;"><span class="star-glyph">✦</span></div>
+              <div class="orbiting-star s2" style="--angle: 51.4deg;"><span class="star-glyph">✦</span></div>
+              <div class="orbiting-star s3" style="--angle: 102.8deg;"><span class="star-glyph">✦</span></div>
+              <div class="orbiting-star s4" style="--angle: 154.2deg;"><span class="star-glyph">✦</span></div>
+              <div class="orbiting-star s5" style="--angle: 205.7deg;"><span class="star-glyph">✦</span></div>
+              <div class="orbiting-star s6" style="--angle: 257.1deg;"><span class="star-glyph">✦</span></div>
+              <div class="orbiting-star s7" style="--angle: 308.5deg;"><span class="star-glyph">✦</span></div>
+            </div>
+
+            <div class="loader-pill-status">
+              <span class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="handwriting">Aligning your 7 surprises</span>
+            </div>
+          </div>
+
+          <div class="scene-text-card">
+            <h2 class="scene-headline handwriting">Seven Years, Seven Stars, Seven Surprises</h2>
+            <p class="scene-description handwriting">The garden is in full bloom, the stars have aligned, and the moment you've been waiting for is almost here...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 6 — THE FINAL SURPRISE (50–60s) -->
+      <div class="cinema-scene scene-6" id="cinemaScene6">
+        <div class="scene-center-frame final-surprise-layout">
+          <!-- Animated 25th Celebration Cake Loader (No Boxed Image Card) -->
+          <div class="cake-loader-stage">
+            <div class="cake-loader-ring" aria-hidden="true"></div>
+            <div class="cake-aurora" aria-hidden="true"></div>
+
+            <!-- Sparkling Heart Constellation above Cake -->
+            <div class="constellation-heart" aria-hidden="true">
+              <span class="ch-star c1">✧</span>
+              <span class="ch-star c2">✦</span>
+              <span class="ch-star c3">✧</span>
+              <span class="ch-star c4">💗</span>
+              <span class="ch-star c5">✧</span>
+              <span class="ch-star c6">✦</span>
+              <span class="ch-star c7">✧</span>
+            </div>
+
+            <!-- Custom Glowing CSS Layered 25th Birthday Cake -->
+            <div class="splash-cake-anim" aria-hidden="true">
+              <div class="splash-candles">
+                <span class="sc-candle"><i></i></span>
+                <span class="sc-candle"><i></i></span>
+                <span class="sc-candle"><i></i></span>
+                <span class="sc-candle"><i></i></span>
+                <span class="sc-candle"><i></i></span>
+              </div>
+              <div class="splash-cake-frosting"></div>
+              <div class="splash-cake-top"><span class="handwriting">25</span></div>
+              <div class="splash-cake-bottom"></div>
+              <div class="splash-cake-plate"></div>
+            </div>
+          </div>
+          
+          <!-- Exact Requested Message -->
+          <div class="final-reveal-message-card">
+            <p class="final-magical-line1 handwriting">"Something magical is waiting for you..."</p>
+            <h1 class="final-magical-line2 handwriting">"Get ready, Babeee! 💗"</h1>
+            <div class="final-countdown-tag handwriting" id="finalCountdownTag">Opening your world in 10s...</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Minimal Aesthetic Progress Ribbon -->
+    <footer class="splash-bottom-hud">
+      <div class="hud-bottom-card">
+        <div class="hud-bottom-row">
+          <span class="sr-only" id="hudLiveSeconds">001</span>
+          <span class="sr-only" id="splashPercentText">0%</span>
+
+          <div class="hud-progress-wrapper">
+            <div class="hud-progress-track">
+              <div class="hud-progress-fill" id="splashProgressFill" style="width: 0%;">
+                <div class="hud-progress-spark" id="hudProgressSpark" aria-hidden="true"></div>
+                <div class="hud-progress-sheen" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="splash-timer-mini" id="splashTimerBadge" aria-live="polite">00:00 / 01:00</div>
+        </div>
+
+        <div class="hud-status-line">
+          <span class="hud-status-text handwriting" id="splashStatusText">
+            Gathering 7 years of laughter &amp; memories for Lalasa...
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </aside>
+
+  <!-- Ambient Floating Canvas for Gentle Hearts, Petals & Fairy Dust -->
+  <canvas id="floatingCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Navigation & 7-Surprise Progress Bar -->
+  <header class="top-nav" role="banner">
+    <div class="top-nav-container">
+      <div class="nav-left">
+        <span class="journey-title handwriting">For My Babeee 💗</span>
+      </div>
+
+      <div class="nav-center">
+        <!-- Progress Indicator: Exactly 7 Tiny Hearts -->
+        <div class="progress-pill" id="progressPill" aria-live="polite" aria-label="Surprise progress">
+          <div class="progress-hearts-wrap">
+            <span class="progress-heart active" data-step="1" title="Surprise 1">🤍</span>
+            <span class="progress-heart" data-step="2" title="Surprise 2">🤍</span>
+            <span class="progress-heart" data-step="3" title="Surprise 3">🤍</span>
+            <span class="progress-heart" data-step="4" title="Surprise 4">🤍</span>
+            <span class="progress-heart" data-step="5" title="Surprise 5">🤍</span>
+            <span class="progress-heart" data-step="6" title="Surprise 6">🤍</span>
+            <span class="progress-heart" data-step="7" title="Surprise 7">🤍</span>
+          </div>
+          <span class="progress-text" id="progressText">Surprise 1 of 7</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stage Navigation Bar (Back Button & Chapter Tag) -->
+  <div class="stage-nav-strip container" id="stageNavStrip">
+    <button type="button" id="prevStageBtn" class="btn-nav-back hidden" aria-label="Go back to previous surprise">
+      <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span id="prevBtnLabel">Back</span>
+    </button>
+    <span class="stage-badge-tag handwriting" id="stageBadgeTag">Surprise 1: A Little Letter</span>
+  </div>
+
+  <main id="main-content" class="stages-wrapper">
+
+    <!-- ======================================================================
+         SURPRISE 1 — A LITTLE LETTER FOR MY BABEEE 💌
+         ====================================================================== -->
+    <section class="stage-panel active" id="stage1" aria-label="Surprise 1: A Little Letter for my Babeee">
+      <div class="container hero-container">
+        
+        <div class="welcome-card scrapbook-paper">
+          <div class="washi-tape washi-top"></div>
+
+          <div class="opening-name-ribbon">
+            <span class="ribbon-bow" aria-hidden="true">🎀</span>
+            <span>Made with Love for <strong>Lalasa</strong> • 25th Birthday</span>
+          </div>
+
+          <p class="hero-eyebrow handwriting">a tiny handmade world just for you</p>
+          <h1 class="hero-title">
+            Happy 25th Birthday, <br class="title-break" />
+            <span class="hero-name-highlight">Lalasa!</span>
+            <span class="heart-pulse">🎂</span>
+          </h1>
+          <p class="hero-subheading handwriting">
+            My sweetest Babeee, Nana &amp; Bangaram — celebrating 25 radiant years of you!
+          </p>
+
+          <!-- Featured Birthday Wishes Card -->
+          <div class="opening-wishes-banner">
+            <p class="opening-wishes-heading handwriting">Warmest Birthday Wishes, Lalasa 💌</p>
+            <p class="opening-wishes-text">
+              May your 25th year bring soft mornings, endless laughter, brightest dreams, and every happiness your heart can hold. Seven years of knowing you has been the sweetest gift — you deserve all the magic in the universe, Babeee!
+            </p>
+          </div>
+          
+          <!-- Live Birthday Countdown to December 24, 2026 -->
+          <div class="mini-countdown-card scrapbook-card" id="countdownCard">
+            <div class="mini-countdown-header">
+              <span class="countdown-eyebrow handwriting">Counting down to Lalasa's Big 25th Day</span>
+              <p class="countdown-target-date">December 24, 2026</p>
+            </div>
+
+            <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="polite">
+              <div class="countdown-box">
+                <span class="count-value" id="daysValue">00</span>
+                <span class="count-label">Days</span>
+              </div>
+              <div class="countdown-box">
+                <span class="count-value" id="hoursValue">00</span>
+                <span class="count-label">Hours</span>
+              </div>
+              <div class="countdown-box">
+                <span class="count-value" id="minutesValue">00</span>
+                <span class="count-label">Mins</span>
+              </div>
+              <div class="countdown-box">
+                <span class="count-value" id="secondsValue">00</span>
+                <span class="count-label">Secs</span>
+              </div>
+            </div>
+
+            <div id="countdownCelebration" class="countdown-celebration hidden" role="status">
+              <span class="celebration-sparkles">🎂</span>
+              <h3 class="celebration-title">It’s your day, Lalasa! Happy 25th Birthday, Babeee!</h3>
+              <p class="celebration-text">Today is all about you, my favorite human in the entire universe!</p>
+            </div>
+            
+            <p class="countdown-timezone-note" id="countdownNote">Syncing to local browser time...</p>
+          </div>
+
+          <!-- Interactive Cream Envelope with Letter Inside -->
+          <div class="envelope-presentation">
+            <div class="interactive-envelope" id="heroEnvelope" role="button" tabindex="0" aria-label="Click to open letter envelope">
+              <div class="envelope-flap" id="envelopeFlap"></div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-wax-seal" id="envelopeSeal">💌</div>
+            </div>
+            <p class="envelope-hint handwriting" id="envelopeHint">Tap the envelope or click below to open your letter</p>
+          </div>
+
+          <!-- Unfolded Letter Content (Revealed on click) -->
+          <div class="unfolded-letter-card scrapbook-paper hidden" id="surprise1Letter">
+            <div class="washi-tape washi-top"></div>
+            <p class="letter-opener handwriting">Heyyyy Lalasa, my Babeee! 💗</p>
+            <div class="letter-body-text">
+              <p>Guess whattt? I made a tiny little world just for you!</p>
+              <p class="letter-highlight">Happy 25th Birthday, Lalasa! 🎂</p>
+              <p>Seven years of friendship, so many little moments, so much laughter, and a person who became such a special part of my life.</p>
+              <p>Today is all about you, Nana. So get comfortable, open your little gift, and let me remind you how precious you are to me.</p>
+              <p class="letter-sweet-end handwriting">Ready, Babeee? 🤍</p>
+            </div>
+
+            <div class="stage-footer-action text-center">
+              <button type="button" class="btn-primary" id="toStage2Btn">
+                <span>Next Surprise: Seven Years of Us →</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="envelope-initial-btn-wrap" id="envelopeBtnWrap">
+            <button type="button" class="btn-primary hero-action-btn" id="openFirstSurpriseBtn">
+              <span>Open Your First Surprise</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SURPRISE 2 — OUR 16 PRECIOUS MEMORIES (7 YEARS OF US) 📸
+         ====================================================================== -->
+    <section class="stage-panel" id="stage2" aria-label="Surprise 2: Seven Years & 16 Memories of Us">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-subtitle handwriting">Seven years, 16 precious moments captured forever</span>
+          <h2 class="section-title">Our Scrapbook of 16 Memories</h2>
+          <p class="section-quote handwriting">
+            “Seven years of friendship, and you still feel like home, Babeee. 🤍”
+          </p>
+          <p class="section-subquote handwriting">
+            “16 unforgettable memories with Lalasa, my Babeee.”
+          </p>
+          <p class="section-desc">
+            All 16 of our real photos are framed in handmade vintage polaroids below! Click any photo to zoom in and relive the memory. You can also replace or reset photos anytime.
+          </p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="scrapbook-filter-bar">
+          <button type="button" class="scrapbook-filter-btn active" data-filter="all" id="filterAll">
+            <span>All 16 Memories (16)</span>
+          </button>
+          <button type="button" class="scrapbook-filter-btn" data-filter="years" id="filterYears">
+            <span>7 Milestone Years (7)</span>
+          </button>
+          <button type="button" class="scrapbook-filter-btn" data-filter="moments" id="filterMoments">
+            <span>Sweet Memories &amp; Laughs (9)</span>
+          </button>
+        </div>
+
+        <!-- 16 Polaroid Frames Grid -->
+        <div class="scrapbook-grid-16" id="memoryCardsGrid">
+          
+          <!-- Polaroid 1 -->
+          <article class="polaroid-card polaroid-tilt-1" id="memoryCard1" data-category="years">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Year 1</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper1" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder1">
+                  <span class="placeholder-icon">🌱</span>
+                  <p class="placeholder-text">Year 1</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg1" class="polaroid-img" src="/assets/bestie%201-CaAE5D3T.png" alt="Year 1 with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText1">The beginning of our little story 🤍</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput1" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput1" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Year 1">
+              <button type="button" class="btn-reset-photo" data-target="1" aria-label="Reset photo 1">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 2 -->
+          <article class="polaroid-card polaroid-tilt-2" id="memoryCard2" data-category="years">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Year 2</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper2" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder2">
+                  <span class="placeholder-icon">🌸</span>
+                  <p class="placeholder-text">Year 2</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg2" class="polaroid-img" src="/assets/bestie2-FXt-d9oN.png" alt="Year 2 with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText2">Little moments, big memories 🌷</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput2" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput2" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Year 2">
+              <button type="button" class="btn-reset-photo" data-target="2" aria-label="Reset photo 2">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 3 -->
+          <article class="polaroid-card polaroid-tilt-3" id="memoryCard3" data-category="years">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Year 3</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper3" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder3">
+                  <span class="placeholder-icon">✨</span>
+                  <p class="placeholder-text">Year 3</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg3" class="polaroid-img" src="/assets/bestie3-DmRhkTSR.png" alt="Year 3 with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText3">Our silly side & endless laughter 😂</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput3" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput3" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Year 3">
+              <button type="button" class="btn-reset-photo" data-target="3" aria-label="Reset photo 3">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 4 -->
+          <article class="polaroid-card polaroid-tilt-4" id="memoryCard4" data-category="years">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Year 4</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper4" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder4">
+                  <span class="placeholder-icon">🌙</span>
+                  <p class="placeholder-text">Year 4</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg4" class="polaroid-img" src="/assets/bestie%204-DksVMvRF.png" alt="Year 4 with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText4">The memories I hold closest 🥹</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput4" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput4" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Year 4">
+              <button type="button" class="btn-reset-photo" data-target="4" aria-label="Reset photo 4">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 5 -->
+          <article class="polaroid-card polaroid-tilt-1" id="memoryCard5" data-category="years">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Year 5</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper5" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder5">
+                  <span class="placeholder-icon">☕</span>
+                  <p class="placeholder-text">Year 5</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg5" class="polaroid-img" src="/assets/bestie5-QCtjoKGG.png" alt="Year 5 with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText5">Always finding reasons to smile together 💗</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput5" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput5" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Year 5">
+              <button type="button" class="btn-reset-photo" data-target="5" aria-label="Reset photo 5">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 6 -->
+          <article class="polaroid-card polaroid-tilt-2" id="memoryCard6" data-category="years">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Year 6</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper6" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder6">
+                  <span class="placeholder-icon">🌻</span>
+                  <p class="placeholder-text">Year 6</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg6" class="polaroid-img" src="/assets/bestie%206-DLUXUHf8.png" alt="Year 6 with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText6">Seven years, still my person 🎀</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput6" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput6" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Year 6">
+              <button type="button" class="btn-reset-photo" data-target="6" aria-label="Reset photo 6">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 7 -->
+          <article class="polaroid-card polaroid-tilt-3 featured-polaroid" id="memoryCard7" data-category="years">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Year 7</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper7" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder7">
+                  <span class="placeholder-icon">🤍</span>
+                  <p class="placeholder-text">Year 7</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg7" class="polaroid-img" src="/assets/bestie7-Bk40WFPU.png" alt="Year 7 with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText7">Seven years strong, our story goes on ✨</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput7" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput7" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Year 7">
+              <button type="button" class="btn-reset-photo" data-target="7" aria-label="Reset photo 7">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 8 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-4" id="memoryCard8" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 8</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper8" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder8">
+                  <span class="placeholder-icon">🌸</span>
+                  <p class="placeholder-text">Memory 8</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg8" class="polaroid-img" src="/assets/bestie%208-DMxBs29v.png" alt="Sweet smile with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText8">Your smile brightens every room, Babeee 🌸</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput8" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput8" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 8">
+              <button type="button" class="btn-reset-photo" data-target="8" aria-label="Reset photo 8">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 9 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-1" id="memoryCard9" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 9</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper9" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder9">
+                  <span class="placeholder-icon">💖</span>
+                  <p class="placeholder-text">Memory 9</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg9" class="polaroid-img" src="/assets/bestie%209-CC_W0Bkv.png" alt="Golden memories with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText9">Golden hours & purest happiness 💖</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput9" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput9" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 9">
+              <button type="button" class="btn-reset-photo" data-target="9" aria-label="Reset photo 9">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 10 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-2" id="memoryCard10" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 10</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper10" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder10">
+                  <span class="placeholder-icon">🌙</span>
+                  <p class="placeholder-text">Memory 10</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg10" class="polaroid-img" src="/assets/bestie%2010-CBBKzL-U.png" alt="Late night talks with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText10">Late night secrets & endless chats 🌙</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput10" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput10" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 10">
+              <button type="button" class="btn-reset-photo" data-target="10" aria-label="Reset photo 10">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 11 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-3 featured-polaroid" id="memoryCard11" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 11</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper11" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder11">
+                  <span class="placeholder-icon">👭</span>
+                  <p class="placeholder-text">Memory 11</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg11" class="polaroid-img" src="/assets/Best%20Friends%2011-BH8cEG4Y.png" alt="Best Friends Forever, Ammayi" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText11">Best friends forever & ever, Ammayi 👭</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput11" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput11" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 11">
+              <button type="button" class="btn-reset-photo" data-target="11" aria-label="Reset photo 11">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 12 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-4" id="memoryCard12" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 12</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper12" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder12">
+                  <span class="placeholder-icon">🤍</span>
+                  <p class="placeholder-text">Memory 12</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg12" class="polaroid-img" src="/assets/bestie%2012-C_R8OKbv.png" alt="My safe place, Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText12">You're my safe place in this world 🤍</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput12" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput12" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 12">
+              <button type="button" class="btn-reset-photo" data-target="12" aria-label="Reset photo 12">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 13 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-1" id="memoryCard13" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 13</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper13" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder13">
+                  <span class="placeholder-icon">🌻</span>
+                  <p class="placeholder-text">Memory 13</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg13" class="polaroid-img" src="/assets/besties%2013-BfZXQg8i.png" alt="Laughing together with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText13">Laughing until our stomachs hurt 🌻</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput13" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput13" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 13">
+              <button type="button" class="btn-reset-photo" data-target="13" aria-label="Reset photo 13">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 14 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-2" id="memoryCard14" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 14</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper14" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder14">
+                  <span class="placeholder-icon">🧸</span>
+                  <p class="placeholder-text">Memory 14</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg14" class="polaroid-img" src="/assets/besties%2014-BJSIbp0O.png" alt="Partners in crime with Nana" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText14">Partners in crime since day one, Nana 🧸</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput14" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput14" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 14">
+              <button type="button" class="btn-reset-photo" data-target="14" aria-label="Reset photo 14">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 15 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-3" id="memoryCard15" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 15</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper15" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder15">
+                  <span class="placeholder-icon">💫</span>
+                  <p class="placeholder-text">Memory 15</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg15" class="polaroid-img" src="/assets/bestie15-BZWkLuPu.png" alt="Golden moments with Bangaram" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText15">Pure gold memories with Bangaram 💫</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput15" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput15" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 15">
+              <button type="button" class="btn-reset-photo" data-target="15" aria-label="Reset photo 15">Reset</button>
+            </div>
+          </article>
+
+          <!-- Polaroid 16 (Extra Memory) -->
+          <article class="polaroid-card polaroid-tilt-4 featured-polaroid" id="memoryCard16" data-category="moments">
+            <div class="washi-tape washi-center"></div>
+            <div class="polaroid-tag handwriting">Memory 16</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper" id="imgWrapper16" role="button" tabindex="0" title="Click to zoom in">
+                <div class="polaroid-placeholder hidden" id="placeholder16">
+                  <span class="placeholder-icon">🎀</span>
+                  <p class="placeholder-text">Memory 16</p>
+                  <span class="placeholder-hint">Click below to pick a photo</span>
+                </div>
+                <img id="previewImg16" class="polaroid-img" src="/assets/Bestie%2016-Bt4ozZA0.png" alt="Forever besties with Babeee" loading="lazy" />
+                <span class="zoom-indicator" aria-hidden="true">Zoom</span>
+              </div>
+              <div class="polaroid-caption handwriting">
+                <span id="captionText16">You & me against the whole world, Babeee 🎀</span>
+              </div>
+            </div>
+            <div class="polaroid-controls">
+              <label for="photoInput16" class="btn-picker"><span>Change</span></label>
+              <input type="file" id="photoInput16" class="sr-only photo-input" accept="image/*" aria-label="Upload photo for Memory 16">
+              <button type="button" class="btn-reset-photo" data-target="16" aria-label="Reset photo 16">Reset</button>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="stage-footer-action text-center">
+          <button type="button" class="btn-primary" id="toStage3Btn">
+            <span>Next Surprise: Our Little Nicknames →</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SURPRISE 3 — OUR LITTLE NICKNAMES 🎀
+         ====================================================================== -->
+    <section class="stage-panel" id="stage3" aria-label="Surprise 3: Our Little Nicknames">
+      <div class="container language-container">
+        
+        <div class="section-header text-center">
+          <span class="section-subtitle handwriting">The sweet names that mean the world</span>
+          <h2 class="section-title">Our Little Nicknames</h2>
+          <p class="section-quote handwriting">
+            “No matter what I call you, Babeee, you will always be my favorite person. 💗”
+          </p>
+          <p class="section-desc">
+            Tap each pastel card below to flip it over and reveal its secret message:
+          </p>
+        </div>
+
+        <!-- 4 Flip/Reveal Nickname Cards -->
+        <div class="nickname-cards-grid" role="region" aria-label="Our Special Nicknames">
+          
+          <!-- Card 1: BABEEE -->
+          <div class="flip-card" id="cardBabeee" tabindex="0" role="button" aria-expanded="false">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-front-icon">🧸</span>
+                <h3 class="card-front-title handwriting">BABEEE</h3>
+                <span class="card-front-tap">Tap to flip</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="card-back-tag handwriting">My Babeee ♡</span>
+                <p class="card-back-quote">“My favorite person to annoy, laugh with, and love endlessly.”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: AMMAYI -->
+          <div class="flip-card" id="cardAmmayi" tabindex="0" role="button" aria-expanded="false">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-front-icon">🌷</span>
+                <h3 class="card-front-title handwriting">AMMAYI</h3>
+                <span class="card-front-tap">Tap to flip</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="card-back-tag handwriting">My Ammayi ♡</span>
+                <p class="card-back-quote">“A little word that carries so much of our bond and so many feelings.”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: NANA -->
+          <div class="flip-card" id="cardNana" tabindex="0" role="button" aria-expanded="false">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-front-icon">🕊️</span>
+                <h3 class="card-front-title handwriting">NANA</h3>
+                <span class="card-front-tap">Tap to flip</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="card-back-tag handwriting">My Nana ♡</span>
+                <p class="card-back-quote">“A name that feels soft, close, and full of affection.”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: BANGARAM -->
+          <div class="flip-card" id="cardBangaram" tabindex="0" role="button" aria-expanded="false">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-front-icon">🤍</span>
+                <h3 class="card-front-title handwriting">BANGARAM</h3>
+                <span class="card-front-tap">Tap to flip</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="card-back-tag handwriting">My Bangaram ♡</span>
+                <p class="card-back-quote">“A precious person who holds a special place in my heart.”</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="stage-footer-action text-center">
+          <button type="button" class="btn-primary" id="toStage4Btn">
+            <span>Next Surprise: A Little Gift For You →</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SURPRISE 4 — A LITTLE GIFT FOR YOU 🎁
+         ====================================================================== -->
+    <section class="stage-panel" id="stage4" aria-label="Surprise 4: A Little Gift for You">
+      <div class="container text-center gift-stage-container">
+        
+        <div class="section-header">
+          <span class="section-subtitle handwriting">Wrapped with all my heart</span>
+          <h2 class="section-title">Something special for my Bangaram…</h2>
+          <p class="section-desc">
+            Tap the wrapped keepsake box below to untie the ribbon and see what's waiting inside:
+          </p>
+        </div>
+
+        <!-- Large Animated Gift Box -->
+        <div class="gift-box-stage-wrapper">
+          <button type="button" id="stage4GiftBox" class="gift-box-interactive" aria-label="Open your birthday gift box">
+            <div class="gift-lid-interactive" id="giftLid">
+              <div class="gift-bow">🎀</div>
+              <div class="gift-lid-cap"></div>
+            </div>
+            <div class="gift-box-base">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+              <span class="gift-tag-interactive handwriting">For Babeee</span>
+            </div>
+          </button>
+          <p class="gift-hint handwriting" id="giftHint">Tap the box to open</p>
+        </div>
+
+        <!-- Unboxed Content Reveal -->
+        <div class="unboxed-card scrapbook-paper hidden" id="unboxedCard">
+          <div class="washi-tape washi-top"></div>
+          
+          <div class="unboxed-header">
+            <span class="rising-heart-anim" aria-hidden="true">💗</span>
+            <h3 class="unboxed-title handwriting">My Heartfelt Wish For You</h3>
+          </div>
+
+          <blockquote class="unboxed-message">
+            “If I could wrap up all the love, comfort, laughter, and happiness you have brought into my life, I would put it all in this little box and give it to you, Babeee.<br><br>
+            You deserve beautiful things, peaceful days, genuine smiles, and all the love your heart can hold. 🤍”
+          </blockquote>
+
+          <!-- Secondary Note Toggle -->
+          <div class="second-note-wrap">
+            <button type="button" class="btn-secondary" id="openSecondNoteBtn">
+              <span>Open One More Little Note</span>
+            </button>
+            <div class="second-note-content hidden" id="secondNoteContent">
+              <p class="handwriting second-note-text">
+                “Your presence in my life is a gift I will never take for granted, Nana.”
+              </p>
+            </div>
+          </div>
+
+          <div class="stage-footer-action text-center">
+            <button type="button" class="btn-primary" id="toStage5Btn">
+              <span>Next Surprise: Why You Are So Special →</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SURPRISE 5 — WHY YOU ARE SO SPECIAL TO ME 🌸
+         ====================================================================== -->
+    <section class="stage-panel" id="stage5" aria-label="Surprise 5: Why You Are So Special to Me">
+      <div class="container reasons-container">
+        
+        <div class="section-header text-center">
+          <span class="section-subtitle handwriting">A little reminder of who you are to me</span>
+          <h2 class="section-title">Six little reasons, but a million feelings, my Babeee. 💗</h2>
+          <p class="section-desc">
+            Click any card below to open its heartfelt meaning:
+          </p>
+        </div>
+
+        <!-- 6 Interactive Pastel Cards -->
+        <div class="reasons-grid-6">
+          
+          <!-- Reason 1 -->
+          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-header">
+              <span class="reason-num handwriting">01</span>
+              <h3 class="reason-title">You make ordinary moments feel special.</h3>
+              <span class="reason-toggle-icon">+</span>
+            </div>
+            <div class="reason-body">
+              <p>“Even the smallest things can become beautiful memories when you are part of them.”</p>
+            </div>
+          </div>
+
+          <!-- Reason 2 -->
+          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-header">
+              <span class="reason-num handwriting">02</span>
+              <h3 class="reason-title">You are part of my seven-year story.</h3>
+              <span class="reason-toggle-icon">+</span>
+            </div>
+            <div class="reason-body">
+              <p>“Seven years of friendship is a little world of its own, and I am grateful we share it.”</p>
+            </div>
+          </div>
+
+          <!-- Reason 3 -->
+          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-header">
+              <span class="reason-num handwriting">03</span>
+              <h3 class="reason-title">You have your own special place in my heart.</h3>
+              <span class="reason-toggle-icon">+</span>
+            </div>
+            <div class="reason-body">
+              <p>“You never have to be compared with anyone else to be important. You matter to me in your own beautiful way.”</p>
+            </div>
+          </div>
+
+          <!-- Reason 4 -->
+          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-header">
+              <span class="reason-num handwriting">04</span>
+              <h3 class="reason-title">You are someone I treasure.</h3>
+              <span class="reason-toggle-icon">+</span>
+            </div>
+            <div class="reason-body">
+              <p>“Our friendship means more to me than a single birthday message could ever explain.”</p>
+            </div>
+          </div>
+
+          <!-- Reason 5 -->
+          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-header">
+              <span class="reason-num handwriting">05</span>
+              <h3 class="reason-title">You are part of so many memories I cherish.</h3>
+              <span class="reason-toggle-icon">+</span>
+            </div>
+            <div class="reason-body">
+              <p>“From the little moments to the unforgettable ones, our story is something I hold close.”</p>
+            </div>
+          </div>
+
+          <!-- Reason 6 -->
+          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-header">
+              <span class="reason-num handwriting">06</span>
+              <h3 class="reason-title">I hope our story continues for many years.</h3>
+              <span class="reason-toggle-icon">+</span>
+            </div>
+            <div class="reason-body">
+              <p>“Seven years behind us, and so many beautiful possibilities ahead of us, Babeee.”</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="stage-footer-action text-center">
+          <button type="button" class="btn-primary" id="toStage6Btn">
+            <span>Next Surprise: Our Friendship Movie →</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SURPRISE 6 — OUR FRIENDSHIP MOVIE 🎬✨
+         ====================================================================== -->
+    <section class="stage-panel" id="stage6" aria-label="Surprise 6: Our Friendship Movie">
+      <div class="container finale-container">
+        
+        <div class="section-header text-center">
+          <span class="section-subtitle handwriting">Our 7-year friendship movie</span>
+          <h2 class="section-title">Our Friendship Movie</h2>
+          <p class="section-desc">
+            A special movie created with all our moments and memories for you, Babeee. Press play, sit back, and enjoy our little world!
+          </p>
+        </div>
+
+        <!-- Romantic Movie Theatre Frame with Real Merged Video -->
+        <div class="cinematic-theatre" id="cinematicTheatre">
+          <div class="theatre-controls" role="toolbar" aria-label="Movie controls">
+            <button type="button" id="moviePlayPauseBtn" class="theatre-btn" aria-label="Play or Pause movie">
+              <span id="moviePlayIcon">▶</span> <span id="moviePlayLabel">Play</span>
+            </button>
+            <button type="button" id="movieReplayBtn" class="theatre-btn" aria-label="Replay movie from start">
+              <span>Replay</span>
+            </button>
+            <span class="theatre-time" id="movieTimeDisplay">0:00 / 1:08</span>
+            <button type="button" id="movieFullscreenBtn" class="theatre-btn theatre-btn-right" aria-label="Fullscreen">
+              <span>Fullscreen</span>
+            </button>
+            <a href="asserts/lalasa_friendship_movie.mp4" download="Lalasa_Friendship_Movie.mp4" class="theatre-btn theatre-btn-download" title="Download this video to your device">
+              <span>Save MP4</span>
+            </a>
+          </div>
+
+          <div class="theatre-screen" id="movieScreen">
+            <video id="friendshipMovieVideo" muted playsinline preload="auto" poster="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3e%3cdefs%3e%3clinearGradient%20id='grad'%20x1='0%25'%20y1='0%25'%20x2='100%25'%20y2='100%25'%3e%3cstop%20offset='0%25'%20style='stop-color:%23fae1e4;stop-opacity:1'%20/%3e%3cstop%20offset='100%25'%20style='stop-color:%23c96b79;stop-opacity:1'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='50'%20cy='50'%20r='48'%20fill='%23fdfaf6'%20stroke='%23f7ced3'%20stroke-width='4'/%3e%3cpath%20d='M50%2028%20C45%2015%2025%2015%2025%2035%20C25%2055%2050%2072%2050%2072%20C50%2072%2075%2055%2075%2035%20C75%2015%2055%2015%2050%2028%20Z'%20fill='url(%23grad)'%20/%3e%3c/svg%3e">
+              <source src="/assets/lalasa_friendship_movie-C3DqrOju.mp4" type="video/mp4">
+              <source src="/asserts/lalasa_friendship_movie.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+
+            <!-- Big Glowing Play Button Overlay -->
+            <button type="button" class="big-play-overlay" id="bigPlayOverlay" aria-label="Play friendship movie">
+              <span class="big-play-circle">▶</span>
+              <span class="big-play-text handwriting">Click to Play Our Movie, Babeee ♡</span>
+            </button>
+            
+            <!-- Dynamic Emotional Caption Overlay -->
+            <div class="movie-caption-overlay" id="movieCaptionBox">
+              <p class="movie-caption-text handwriting" id="movieCaptionText">
+                “Every beautiful story has a beginning… 7 years of us, Babeee. 🤍”
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Scrubber Bar -->
+          <div class="movie-scrubber" id="movieScrubber" role="slider" aria-label="Video progress" tabindex="0">
+            <div class="scrubber-bar" id="movieProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="stage-footer-action text-center">
+          <button type="button" class="btn-primary" id="toStage7Btn">
+            <span>One Last Surprise →</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SURPRISE 7 — MY FOREVER PERSON 🤍 (The Grand Finale)
+         ====================================================================== -->
+    <section class="stage-panel" id="stage7" aria-label="Surprise 7: My Forever Person">
+      <div class="container finale-container">
+        
+        <div class="section-header text-center">
+          <span class="section-subtitle handwriting">The final, most emotional chapter</span>
+          <h2 class="section-title">For My Babeee, My Bangaram, My Forever Person</h2>
+        </div>
+
+        <div class="finale-showcase-grid">
+          <!-- Left Column: Warm Cream Parchment with Exact Handwritten Letter -->
+          <article class="letter-parchment scrapbook-paper finale-parchment" id="finaleLetter">
+            <div class="washi-tape washi-top"></div>
+            <div class="stamp-badge" aria-hidden="true">
+              <span class="stamp-icon">🤍</span>
+              <span class="stamp-text">DEC 24</span>
+            </div>
+
+            <h3 class="letter-salutation handwriting">Happy 25th Birthday, Babeee! 🎂</h3>
+            <p class="letter-subsalutation handwriting">Happy Birthday, Lalasa.</p>
+
+            <div class="letter-body">
+              <p>Today is your day, and I wish I could put every beautiful feeling I have for you into words.</p>
+              
+              <p>Seven years of friendship. Seven years of memories. Seven years of having you as such a special part of my life.</p>
+              
+              <p>Sometimes, a person becomes important to you in ways that are difficult to explain. They become part of your favorite memories, your happiest little moments, and the things that make life feel a little more beautiful.</p>
+              
+              <p class="letter-highlight">That is what you mean to me, Babeee.</p>
+              
+              <p>I hope this new year of your life brings you genuine happiness, peaceful days, beautiful opportunities, and countless reasons to smile. I hope you always remember how precious you are and how much you deserve all the good things life has to offer.</p>
+              
+              <p>No matter how much life changes, I will always treasure the seven years of friendship we have shared and the memories we have made along the way.</p>
+              
+              <p>And this is not the end of our story. There are still so many birthdays to celebrate, so many photographs to take, so many silly moments to laugh about, and so many memories waiting for us.</p>
+              
+              <p class="letter-highlight handwriting">25 years of being you, seven years of being us, and a lifetime of memories still to come.</p>
+              
+              <p>Lalasa, you will always be my Babeee, my Nana, my Ammayi, and my Bangaram. You have your own special place in my heart, and I hope you never forget that.</p>
+              
+              <p class="letter-sweet-wish handwriting">
+                Happy Birthday, my forever person. I love you endlessly, Babeee. 🥹🤍
+              </p>
+            </div>
+
+            <div class="letter-signature">
+              <p class="handwriting-sign">Forever your bestie. 💗</p>
+            </div>
+          </article>
+
+          <!-- Right Column: Sticky Celebration Tribute & Action Panel -->
+          <aside class="finale-celebration-panel" aria-label="Birthday Celebration Tribute">
+            <div class="finale-cake-card scrapbook-card text-center">
+              <div class="washi-tape washi-center"></div>
+              <span class="cake-card-eyebrow handwriting">25 Glowing Wishes for Lalasa</span>
+
+              <!-- Gorgeous Vintage Coquette 25th Birthday Cake Portrait (Interactive Tap) -->
+              <div class="finale-cake-portrait">
+                <div class="cake-portrait-glow" aria-hidden="true"></div>
+                <button type="button" id="finaleCakeBtn" class="cake-portrait-frame cake-tap-btn" aria-label="Tap the birthday cake for a sweet wish surprise">
+                  <img src="/assets/fairytale_cake-CQYF4VXZ.jpg" alt="Vintage pastel pink 3-tier 25th birthday cake with 25 glowing candles" class="cake-portrait-img" loading="lazy" />
+                  <div class="cake-candlelight-sheen" aria-hidden="true"></div>
+                </button>
+              </div>
+              <p class="cake-tap-hint handwriting" id="cakeTapHint">Tap the cake to make a wish</p>
+
+              <!-- Secret Cake Tap Surprise Card -->
+              <div class="cake-wish-surprise hidden" id="cakeWishSurprise" aria-live="polite">
+                <span class="cake-wish-badge handwriting">25th Birthday Blessing</span>
+                <p class="cake-wish-text" id="cakeWishText"></p>
+              </div>
+
+              <!-- Seven Stars Circling A Heart -->
+              <div class="seven-stars-orbit" aria-hidden="true">
+                <span class="orbit-center-heart">💗</span>
+                <span class="orbit-star star-1">✦</span>
+                <span class="orbit-star star-2">✦</span>
+                <span class="orbit-star star-3">✦</span>
+                <span class="orbit-star star-4">✦</span>
+                <span class="orbit-star star-5">✦</span>
+                <span class="orbit-star star-6">✦</span>
+                <span class="orbit-star star-7">✦</span>
+              </div>
+              <p class="orbit-caption handwriting">7 Years • 7 Surprises • Forever</p>
+            </div>
+
+            <div class="end-screen-banner text-center">
+              <h4 class="banner-main handwriting">Made with love, just for you, Lalasa. 💗</h4>
+              <p class="banner-sub">Seven years down, forever to go. Happy 25th Birthday, my Babeee!</p>
+            </div>
+
+            <!-- Final Working Navigation Buttons -->
+            <div class="finale-actions text-center">
+              <button type="button" class="btn-secondary finale-btn" id="replayMovieBtn">
+                <span>Replay Our Friendship Movie</span>
+              </button>
+              
+              <button type="button" class="btn-outline finale-btn" id="replaySplashBtn">
+                <span>Replay Splash Screen</span>
+              </button>
+
+              <button type="button" class="btn-primary finale-btn" id="restartAllSurprisesBtn">
+                <span>Start All Seven Surprises Again</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sweet Friendship Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-content text-center">
+      <div class="footer-decor handwriting">7 Years, 7 Surprises, One Forever Person</div>
+      <p class="footer-title">Happy 25th Birthday, Babeee!</p>
+      <p class="footer-quote">
+        “True friends are never apart, maybe in distance but never in heart.”
+      </p>
+      <div class="footer-divider" aria-hidden="true">
+        <span>♡</span>
+      </div>
+      <p class="footer-copyright">
+        December 24, 2026 • Made with endless love for Lalasa, my Babeee.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scrapbook Photo Lightbox Modal -->
+  <div id="photoLightboxModal" class="photo-lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Photo Zoom View">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-polaroid">
+        <div class="washi-tape washi-center"></div>
+        <div class="lightbox-img-wrap">
+          <img id="lightboxImg" src="" alt="Enlarged photo of Babeee" />
+        </div>
+        <div class="lightbox-meta text-center">
+          <span class="lightbox-tag handwriting" id="lightboxTag">Memory</span>
+          <p class="lightbox-caption handwriting" id="lightboxCaption">A precious moment</p>
+        </div>
+      </div>
+      <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close photo view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>
