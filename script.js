@@ -6,6 +6,8 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initSplashScreen();
+  initSurpriseEntranceFlow();
+  initSurprisesDanceStage();
   initStageNavigation();
   initCountdown();
   initFloatingCanvas();
@@ -41,24 +43,23 @@ function initSplashScreen() {
   const finalCountdownTag = document.getElementById('finalCountdownTag');
   const sceneMilestoneButtons = document.querySelectorAll('.scene-milestones .scene-dot');
 
-  // Total fairytale movie duration: exactly 60 seconds (1 minute)
-  const TOTAL_DURATION = 60;
+  // Total fairytale movie duration: exactly 40 seconds
+  const TOTAL_DURATION = 40;
   let startTime = performance.now();
   let animationFrameId = null;
   let completed = false;
   let currentScene = 1;
 
-  // 6 Smooth Moments (10 seconds each = 60 seconds total)
+  // 5 Smooth Moments (40 seconds total)
   const sceneData = {
-    1: { name: "The Magical Beginning", chapter: "Moment 1 • 0–10s", status: "Wishing you the most magical 25th Birthday, Lalasa...", theme: "theme-scene-1" },
-    2: { name: "The Floating Dream World", chapter: "Moment 2 • 10–20s", status: "Where every wish is wrapped with endless love for you, Babeee...", theme: "theme-scene-2" },
-    3: { name: "Seven Years of Memories", chapter: "Moment 3 • 20–30s", status: "Through every laugh and memory, you still feel like home, Nana...", theme: "theme-scene-3" },
-    4: { name: "Pure Magic Moments", chapter: "Moment 4 • 30–40s", status: "Every moment brings us closer to your special surprises, Bangaram...", theme: "theme-scene-4" },
-    5: { name: "The Garden of Seven Stars", chapter: "Moment 5 • 40–50s", status: "Seven stars, seven surprises, all made just for you, Babeee...", theme: "theme-scene-5" },
-    6: { name: "The Final Surprise", chapter: "Moment 6 • 50–60s", status: "Something magical is waiting for you... Get ready, Babeee! 💗", theme: "theme-scene-6" }
+    1: { name: "The Magical Beginning", chapter: "Moment 1 • 0–8s", status: "Wishing you the most magical 25th Birthday, Laluuuu...", theme: "theme-scene-1" },
+    2: { name: "The Floating Dream World", chapter: "Moment 2 • 8–16s", status: "Where every wish is wrapped with endless love for you, Babeee...", theme: "theme-scene-2" },
+    3: { name: "Pure Magic Moments", chapter: "Moment 3 • 16–24s", status: "Every moment brings us closer to your special surprises, Bangaram...", theme: "theme-scene-4" },
+    4: { name: "The Garden of Seven Stars", chapter: "Moment 4 • 24–32s", status: "Seven stars, seven years, all wrapped in surprises for you, Babeee...", theme: "theme-scene-5" },
+    5: { name: "The Final Surprise", chapter: "Moment 5 • 32–40s", status: "Something magical is waiting for you... Get ready, Babeee! 💗", theme: "theme-scene-6" }
   };
 
-  const sceneStartTimes = { 1: 0, 2: 10, 3: 20, 4: 30, 5: 40, 6: 50 };
+  const sceneStartTimes = { 1: 0, 2: 8, 3: 16, 4: 24, 5: 32 };
 
   const sweetQuotes = [
     "“25 Years of Brightening the World with Your Smile”",
@@ -68,13 +69,16 @@ function initSplashScreen() {
     "“Every Single Moment with You is a Memory I Cherish”"
   ];
 
-  // Preload active splash images into memory immediately
+  // Preload active reveal flow images into memory immediately
   const imageAssets = [
-    'asserts/fairytale_teddy.jpg',
     'asserts/bestie 1.png',
     'asserts/bestie2.png',
     'asserts/bestie3.png',
-    'asserts/bestie 4.png'
+    'asserts/bestie 4.png',
+    'asserts/chibi_dance_girl.jpg',
+    'asserts/bestie3d_char_1.png',
+    'asserts/bestie3d_char_2.png',
+    'asserts/angry_3d_char.png'
   ];
   imageAssets.forEach(src => {
     const img = new Image();
@@ -195,6 +199,19 @@ function initSplashScreen() {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fill();
+
+      // Subtle 4-point starlight cross on brighter night stars
+      if (p.radius > 2.25) {
+        const arm = p.radius * 3.1 * shimmer;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(p.x - arm, p.y);
+        ctx.lineTo(p.x + arm, p.y);
+        ctx.moveTo(p.x, p.y - arm);
+        ctx.lineTo(p.x, p.y + arm);
+        ctx.stroke();
+      }
       ctx.restore();
     });
 
@@ -235,8 +252,8 @@ function initSplashScreen() {
       });
     }
 
-    // 5. Falling Flower Petals (Scene 3 & 4)
-    if (currentScene === 3 || currentScene === 4) {
+    // 5. Falling Flower Petals (Scene 3)
+    if (currentScene === 3) {
       petals.forEach(pt => {
         pt.y += pt.vy;
         pt.x += Math.sin(elapsed * 2 + pt.y * 0.01) * 1.1;
@@ -259,8 +276,8 @@ function initSplashScreen() {
       });
     }
 
-    // 6. Glowing Fairytale Fireflies (Scene 5)
-    if (currentScene === 5) {
+    // 6. Glowing Fairytale Fireflies (Scene 4)
+    if (currentScene === 4) {
       fireflies.forEach(ff => {
         ff.x += ff.vx;
         ff.y += ff.vy;
@@ -291,8 +308,8 @@ function initSplashScreen() {
       });
     }
 
-    // 7. Cascading Celebration Confetti (Scene 6)
-    if (currentScene === 6) {
+    // 7. Cascading Celebration Confetti (Scene 5)
+    if (currentScene === 5) {
       if (Math.random() < 0.6) spawnConfettiPiece();
       for (let i = confetti.length - 1; i >= 0; i--) {
         const c = confetti[i];
@@ -338,7 +355,7 @@ function initSplashScreen() {
     splash.classList.add(data.theme);
 
     // Update active scene panel
-    for (let i = 1; i <= 6; i++) {
+    for (let i = 1; i <= 5; i++) {
       const panel = document.getElementById(`cinemaScene${i}`);
       if (panel) {
         if (i === sceneNum) {
@@ -377,9 +394,14 @@ function initSplashScreen() {
     // Maximize progress bar to 100%
     if (fill) fill.style.width = '100%';
     if (percentText) percentText.textContent = '100%';
-    if (liveSecs) liveSecs.textContent = '060';
-    if (timerBadge) timerBadge.textContent = '01:00 / 01:00';
+    if (liveSecs) liveSecs.textContent = '040';
+    if (timerBadge) timerBadge.textContent = '00:40 / 00:40';
     if (statusText) statusText.textContent = 'Opening your 25th Birthday World, Babeee! 🎂💗';
+
+    // Open post-splash entrance gate right beneath before fade-out so crossfade has no flash
+    if (typeof window.openSurpriseEntranceFlow === 'function') {
+      window.openSurpriseEntranceFlow();
+    }
 
     // Celebration confetti burst in center of screen
     if (typeof triggerConfettiBurst === 'function') {
@@ -388,7 +410,6 @@ function initSplashScreen() {
 
     setTimeout(() => {
       splash.classList.add('fade-out');
-      showToast('Welcome to your 25th Birthday World, Babeee! 🎀');
       setTimeout(() => {
         splash.style.display = 'none';
       }, 950);
@@ -396,7 +417,7 @@ function initSplashScreen() {
   }
 
   // ------------------------------------------------------------------------
-  // Master Animation Frame Loop (Syncs Canvas, Clock, & 6 Moments for 60s)
+  // Master Animation Frame Loop (Syncs Canvas, Clock, & 5 Moments for 40s)
   // ------------------------------------------------------------------------
   function tick(timestamp) {
     if (completed) return;
@@ -409,19 +430,17 @@ function initSplashScreen() {
     if (fill) fill.style.width = `${progress}%`;
     if (percentText) percentText.textContent = `${Math.round(progress)}%`;
     if (liveSecs) liveSecs.textContent = String(currentSecond).padStart(3, '0');
-    if (timerBadge) timerBadge.textContent = `${formatTimer(elapsed)} / 01:00`;
+    if (timerBadge) timerBadge.textContent = `${formatTimer(elapsed)} / 00:40`;
 
-    // Determine and set active moment according to 60s (1 minute) timeline
+    // Determine and set active moment according to 40s 5-scene timeline
     let targetScene = 1;
-    if (elapsed >= 50) {
-      targetScene = 6;
-    } else if (elapsed >= 40) {
+    if (elapsed >= 32) {
       targetScene = 5;
-    } else if (elapsed >= 30) {
+    } else if (elapsed >= 24) {
       targetScene = 4;
-    } else if (elapsed >= 20) {
+    } else if (elapsed >= 16) {
       targetScene = 3;
-    } else if (elapsed >= 10) {
+    } else if (elapsed >= 8) {
       targetScene = 2;
     } else {
       targetScene = 1;
@@ -431,13 +450,13 @@ function initSplashScreen() {
       setActiveScene(targetScene);
     }
 
-    // Scene 4: Revolving sweet quotes every 2 seconds
-    if (targetScene === 4) {
+    // Scene 3: Revolving sweet quotes during 16-24s
+    if (targetScene === 3) {
       if (countdownHeroDisplay) {
         countdownHeroDisplay.textContent = currentSecond;
       }
       if (countdownSweetQuote) {
-        const quoteIdx = Math.floor(Math.max(0, elapsed - 30) / 2) % sweetQuotes.length;
+        const quoteIdx = Math.floor(Math.max(0, elapsed - 16) / 1.6) % sweetQuotes.length;
         const quoteEl = countdownSweetQuote.querySelector('.quote-text');
         if (quoteEl && quoteEl.textContent !== sweetQuotes[quoteIdx]) {
           quoteEl.textContent = sweetQuotes[quoteIdx];
@@ -445,8 +464,8 @@ function initSplashScreen() {
       }
     }
 
-    // Scene 6: Update countdown tag
-    if (targetScene === 6 && finalCountdownTag) {
+    // Scene 5: Update countdown tag
+    if (targetScene === 5 && finalCountdownTag) {
       const remaining = Math.max(1, Math.ceil(TOTAL_DURATION - elapsed));
       finalCountdownTag.textContent = `Opening your world in ${remaining}s...`;
     }
@@ -454,7 +473,7 @@ function initSplashScreen() {
     // Render Canvas particles
     drawCanvasParticles(elapsed);
 
-    // Exactly at 60 seconds (1 minute), automatically finish and reveal Surprise 1
+    // Exactly at 40 seconds, automatically transition into Interactive Intro Gate
     if (elapsed >= TOTAL_DURATION) {
       finishSplash();
       return;
@@ -488,9 +507,15 @@ function initSplashScreen() {
     });
   });
 
-  // Replay Splash Screen button in Surprise 7
+  // Replay Splash Screen button in Finale
   if (replaySplashBtn) {
     replaySplashBtn.addEventListener('click', () => {
+      if (typeof window.setSurprisesDanceActive === 'function') {
+        window.setSurprisesDanceActive(false);
+      }
+      if (typeof window.resetSurpriseEntranceFlow === 'function') {
+        window.resetSurpriseEntranceFlow();
+      }
       completed = false;
       confetti = [];
       startTime = performance.now();
@@ -500,7 +525,7 @@ function initSplashScreen() {
       if (fill) fill.style.width = '0%';
       if (percentText) percentText.textContent = '0%';
       if (liveSecs) liveSecs.textContent = '001';
-      if (timerBadge) timerBadge.textContent = '00:00 / 01:00';
+      if (timerBadge) timerBadge.textContent = '00:00 / 00:40';
 
       setActiveScene(1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -512,19 +537,702 @@ function initSplashScreen() {
 }
 
 /* ==========================================================================
-   1. Multi-Stage Navigation Engine (Exactly 7 Sequential Surprises)
+   0B. Post-Splash Interactive Reveal Flow (Prompt -> Lock -> How Dare -> Cloth Curtain)
+   ========================================================================== */
+function initSurpriseEntranceFlow() {
+  const flowRoot = document.getElementById('surpriseEntranceFlow');
+  const introGate = document.getElementById('introPromptGate');
+  const lockGate = document.getElementById('aestheticLockGate');
+  const dareGate = document.getElementById('howDareYouPanel');
+  const curtainGate = document.getElementById('curtainRevealGate');
+
+  if (!flowRoot || !introGate || !lockGate || !dareGate || !curtainGate) return;
+
+  const introYesBtn = document.getElementById('introYesBtn');
+  const introNoBtn = document.getElementById('introNoBtn');
+
+  const lockCard = lockGate.querySelector('.aesthetic-lock-card');
+  const pinDots = document.querySelectorAll('#lockPinDots .pin-dot');
+  const lockKeypad = document.getElementById('lockKeypad');
+  const lockHintBtn = document.getElementById('lockHintBtn');
+  const lockHintReveal = document.getElementById('lockHintReveal');
+
+  const bestie1El = lockGate.querySelector('#lockBestie1');
+  const bestie2El = lockGate.querySelector('#lockBestie2');
+  const bestie1Flip = lockGate.querySelector('#lockBestie1Flip');
+  const bestie2Flip = lockGate.querySelector('#lockBestie2Flip');
+  const bestie1Anim = lockGate.querySelector('#lockBestie1Anim');
+  const bestie2Anim = lockGate.querySelector('#lockBestie2Anim');
+  const bestie1Bubble = lockGate.querySelector('#lockBestie1Bubble');
+  const bestie2Bubble = lockGate.querySelector('#lockBestie2Bubble');
+  const duoDanceAura = lockGate.querySelector('#duoDanceAura');
+
+  const howDareSubtitle = document.getElementById('howDareSubtitle');
+  const howDareRetryBtn = document.getElementById('howDareRetryBtn');
+
+  const curtainStage = document.getElementById('curtainStage');
+  const openCurtainBtn = document.getElementById('openCurtainBtn');
+  const curtainPanels = curtainGate.querySelectorAll('.curtain-panel');
+
+  const CORRECT_PIN = '2412';
+  let enteredPin = '';
+  let lastReturnGate = 'lock'; // 'intro' or 'lock'
+  let isCheckingPin = false;
+  let curtainsOpened = false;
+  let closeFlowTimeout = null;
+  let finalizeFlowTimeout = null;
+  let pinTransitionTimeout = null;
+
+  const gates = [introGate, lockGate, dareGate, curtainGate];
+
+  function activateGate(targetGate) {
+    gates.forEach(gate => {
+      gate.classList.toggle('active', gate === targetGate);
+    });
+    if (targetGate === lockGate) {
+      startBestiesRoam();
+    } else {
+      stopBestiesRoam();
+    }
+  }
+
+  function updatePinDots() {
+    pinDots.forEach((dot, idx) => {
+      dot.classList.toggle('filled', idx < enteredPin.length);
+    });
+  }
+
+  function clearEnteredPin() {
+    enteredPin = '';
+    updatePinDots();
+  }
+
+  function triggerHowDareYou(sourceGate, message) {
+    lastReturnGate = sourceGate;
+    if (howDareSubtitle && message) {
+      howDareSubtitle.textContent = message;
+    }
+    activateGate(dareGate);
+  }
+
+  function submitDigit(digit) {
+    if (isCheckingPin || !lockGate.classList.contains('active')) return;
+    if (enteredPin.length >= 4) return;
+
+    enteredPin += digit;
+    updatePinDots();
+    reactBestiesOnPin(enteredPin.length);
+
+    if (enteredPin.length === 4) {
+      isCheckingPin = true;
+      const attempt = enteredPin;
+
+      if (attempt === CORRECT_PIN) {
+        celebrateBestiesUnlock();
+        pinTransitionTimeout = setTimeout(() => {
+          isCheckingPin = false;
+          activateGate(curtainGate);
+          if (typeof triggerConfettiBurst === 'function') {
+            triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.42);
+          }
+        }, 420);
+      } else {
+        if (lockCard) lockCard.classList.add('pin-shake');
+        pinTransitionTimeout = setTimeout(() => {
+          if (lockCard) lockCard.classList.remove('pin-shake');
+          clearEnteredPin();
+          isCheckingPin = false;
+          triggerHowDareYou('lock', 'Wrong passcode, Babeee! How dare you forget our secret code?!');
+        }, 440);
+      }
+    }
+  }
+
+  function openCurtainReveal() {
+    if (curtainsOpened || !curtainGate.classList.contains('active')) return;
+    curtainsOpened = true;
+
+    if (curtainStage) curtainStage.classList.add('curtains-open');
+
+    if (typeof triggerConfettiBurst === 'function') {
+      triggerConfettiBurst(window.innerWidth / 2, window.innerHeight / 2);
+    }
+
+    closeFlowTimeout = setTimeout(() => {
+      flowRoot.classList.add('flow-closing');
+      showToast('Welcome to your 25th Birthday World, Babeee! 🎀');
+
+      finalizeFlowTimeout = setTimeout(() => {
+        flowRoot.classList.add('hidden');
+        flowRoot.classList.remove('flow-closing');
+        flowRoot.setAttribute('aria-hidden', 'true');
+        if (typeof window.setSurprisesDanceActive === 'function') {
+          window.setSurprisesDanceActive(true);
+        }
+        if (typeof triggerConfettiBurst === 'function') {
+          triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.35);
+        }
+      }, 780);
+    }, 2200);
+  }
+
+  if (introYesBtn) {
+    introYesBtn.addEventListener('click', () => {
+      clearEnteredPin();
+      activateGate(lockGate);
+    });
+  }
+
+  if (introNoBtn) {
+    introNoBtn.addEventListener('click', () => {
+      triggerHowDareYou('intro', 'How dare you say NO after everything I made for you, Babeee?!');
+    });
+  }
+
+  if (lockHintBtn && lockHintReveal) {
+    lockHintBtn.addEventListener('click', () => {
+      lockHintReveal.classList.toggle('hidden');
+    });
+  }
+
+  if (lockKeypad) {
+    lockKeypad.addEventListener('click', event => {
+      const btn = event.target.closest('button');
+      if (!btn || isCheckingPin) return;
+
+      const digit = btn.getAttribute('data-key');
+      const action = btn.getAttribute('data-action');
+
+      if (digit !== null) {
+        submitDigit(digit);
+      } else if (action === 'clear') {
+        clearEnteredPin();
+      } else if (action === 'back') {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDots();
+      }
+    });
+  }
+
+  // Physical keyboard digit & backspace convenience on lock screen
+  document.addEventListener('keydown', event => {
+    if (flowRoot.classList.contains('hidden') || !lockGate.classList.contains('active')) return;
+    if (/^[0-9]$/.test(event.key)) {
+      submitDigit(event.key);
+    } else if (event.key === 'Backspace') {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    } else if (event.key === 'Escape') {
+      clearEnteredPin();
+    }
+  });
+
+  if (howDareRetryBtn) {
+    howDareRetryBtn.addEventListener('click', () => {
+      clearEnteredPin();
+      isCheckingPin = false;
+      if (lastReturnGate === 'intro') {
+        activateGate(introGate);
+      } else {
+        activateGate(lockGate);
+      }
+    });
+  }
+
+  if (openCurtainBtn) {
+    openCurtainBtn.addEventListener('click', openCurtainReveal);
+  }
+
+  curtainPanels.forEach(panel => {
+    panel.addEventListener('click', openCurtainReveal);
+  });
+
+  // ------------------------------------------------------------------------
+  // Screen-Wide Autonomous Besties Roam, Split Exploration & Duo Dance Engine
+  // ------------------------------------------------------------------------
+  let roamRafId = null;
+  let roamLastTime = 0;
+  let roamStartTime = 0;
+  let reactionUntil = [0, 0];
+  let twirlTriggeredPhase = -1;
+
+  const actorState = [
+    { x: 60, y: 180, tx: 60, ty: 180, face: 1, mode: 'idle', bubble: '' },
+    { x: 260, y: 180, tx: 260, ty: 180, face: -1, mode: 'idle', bubble: '' }
+  ];
+
+  const actorEls = [
+    { wrap: bestie1El, flip: bestie1Flip, anim: bestie1Anim, bubbleEl: bestie1Bubble },
+    { wrap: bestie2El, flip: bestie2Flip, anim: bestie2Anim, bubbleEl: bestie2Bubble }
+  ];
+
+  const funnyTapLines = [
+    'Hehe stop poking me! 😆',
+    'Happy 25th, Queen!! 👑',
+    'Psst... maybe 2412? 🤫',
+    'Besties forever & ever! 💗',
+    'Catch us if you can!! 💨'
+  ];
+
+  function setActorMode(idx, mode) {
+    const el = actorEls[idx]?.anim;
+    if (!el || actorState[idx].mode === mode) return;
+    actorState[idx].mode = mode;
+    el.classList.remove('mode-idle', 'mode-walk', 'mode-dance', 'mode-twirl', 'mode-peek', 'mode-jump');
+    el.classList.add(`mode-${mode}`);
+  }
+
+  function setActorBubble(idx, text, visible = true) {
+    const bEl = actorEls[idx]?.bubbleEl;
+    if (!bEl) return;
+    if (text && actorState[idx].bubble !== text) {
+      actorState[idx].bubble = text;
+      bEl.textContent = text;
+    }
+    bEl.classList.toggle('visible', Boolean(visible && text));
+  }
+
+  function clamp(val, min, max) {
+    if (min > max) return min;
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function getChoreographyTargets(phaseIndex, cycleCount) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const sprW = vw <= 520 ? 92 : Math.min(152, Math.max(106, Math.round(vw * 0.13)));
+    const sprH = Math.round(sprW * 1.52);
+    const pad = vw <= 520 ? 10 : 22;
+
+    const cardRect = lockCard ? lockCard.getBoundingClientRect() : {
+      left: vw * 0.3,
+      right: vw * 0.7,
+      top: vh * 0.2,
+      bottom: vh * 0.8
+    };
+
+    const isWide = vw >= 820;
+    const leftWingMax = Math.max(pad, cardRect.left - sprW - 18);
+    const leftWingX = isWide
+      ? clamp(cardRect.left * 0.48 - sprW * 0.5, pad, leftWingMax)
+      : clamp(18, pad, vw * 0.25);
+
+    const rightWingMin = Math.min(vw - sprW - pad, cardRect.right + 18);
+    const rightWingX = isWide
+      ? clamp(cardRect.right + (vw - cardRect.right) * 0.48 - sprW * 0.5, rightWingMin, vw - sprW - pad)
+      : clamp(vw - sprW - 18, vw * 0.65, vw - sprW - pad);
+
+    const topOpenY = clamp(24, 14, Math.max(14, vh * 0.16));
+    const midY = clamp(vh * 0.44 - sprH * 0.5, pad, Math.max(pad, vh - sprH - pad));
+    const botOpenY = isWide
+      ? clamp(vh * 0.68 - sprH * 0.5, vh * 0.42, Math.max(vh * 0.42, vh - sprH - pad))
+      : clamp(cardRect.bottom + 4, cardRect.bottom - 14, Math.max(cardRect.bottom - 14, vh - sprH - 8));
+    const altSide = cycleCount % 2 === 0;
+
+    if (phaseIndex === 0) {
+      // Opposite Sides Exploration
+      return {
+        b1: { x: leftWingX, y: midY, arriveMode: 'idle', bubble: 'Over here Laluuuu! 👋', face: 1 },
+        b2: { x: rightWingX, y: topOpenY + 26, arriveMode: 'peek', bubble: 'Guess our code! ✌️', face: -1 },
+        duoDance: false
+      };
+    }
+    if (phaseIndex === 1) {
+      // Cross-screen chase + corner twirl
+      return {
+        b1: { x: altSide ? rightWingX : leftWingX, y: altSide ? botOpenY : topOpenY, arriveMode: 'twirl', bubble: 'Wheee catch up!! ✨', face: altSide ? -1 : 1 },
+        b2: { x: altSide ? leftWingX : rightWingX, y: altSide ? topOpenY : botOpenY, arriveMode: 'twirl', bubble: 'Can’t catch me! 😜', face: altSide ? 1 : -1 },
+        duoDance: false
+      };
+    }
+    if (phaseIndex === 2) {
+      // Meet Together & Cute Duo Dance!
+      const meetCenterX = isWide
+        ? (altSide ? (cardRect.right + vw) * 0.5 - sprW * 0.5 : cardRect.left * 0.5 - sprW * 0.5)
+        : vw * 0.5 - sprW * 0.5;
+      const meetY = isWide ? midY : topOpenY;
+      const gap = isWide ? 56 : 40;
+      return {
+        b1: { x: clamp(meetCenterX - gap, pad, vw - sprW * 1.6), y: meetY, arriveMode: 'dance', bubble: 'Bestie dance time! 💃', face: 1 },
+        b2: { x: clamp(meetCenterX + gap, sprW * 0.7, vw - sprW - pad), y: meetY, arriveMode: 'dance', bubble: 'Happy 25th!! 🎶', face: -1 },
+        duoDance: true
+      };
+    }
+    if (phaseIndex === 3) {
+      // Funny Peekaboo Right Next to Lock Card
+      const peekLeftX = clamp(cardRect.left - sprW * 0.78, 8, vw - sprW - 10);
+      const peekRightX = clamp(cardRect.right - sprW * 0.22, 8, vw - sprW - 10);
+      return {
+        b1: { x: peekLeftX, y: clamp(cardRect.top + 30, pad, vh - sprH - pad), arriveMode: 'peek', bubble: 'Is she typing 2412? 👀', face: 1 },
+        b2: { x: peekRightX, y: clamp(cardRect.top + 60, pad, vh - sprH - pad), arriveMode: 'peek', bubble: 'Shhh don’t tell! 🤭', face: -1 },
+        duoDance: false
+      };
+    }
+    // Phase 4: Silly Hop & Victory Dash
+    return {
+      b1: { x: clamp(leftWingX, pad, vw - sprW - pad), y: botOpenY, arriveMode: 'jump', bubble: 'Laluuuu = Queen! 👑', face: 1 },
+      b2: { x: clamp(rightWingX, pad, vw - sprW - pad), y: midY, arriveMode: 'jump', bubble: 'Hurrry open it! 🎀', face: -1 },
+      duoDance: false
+    };
+  }
+
+  function tickBestiesRoam(now) {
+    if (flowRoot.classList.contains('hidden') || !lockGate.classList.contains('active')) {
+      roamRafId = null;
+      return;
+    }
+
+    const dt = Math.min(0.05, Math.max(0.008, (now - roamLastTime) / 1000));
+    roamLastTime = now;
+
+    const totalSec = (now - roamStartTime) / 1000;
+    const phaseDur = 4.2;
+    const totalPhases = 5;
+    const phaseRaw = totalSec / phaseDur;
+    const cycleCount = Math.floor(phaseRaw / totalPhases);
+    const phaseIndex = Math.floor(phaseRaw) % totalPhases;
+    const phaseElapsed = totalSec % phaseDur;
+
+    const plan = getChoreographyTargets(phaseIndex, cycleCount);
+    const targets = [plan.b1, plan.b2];
+
+    let bothArrived = true;
+    const sprW = window.innerWidth <= 520 ? 92 : Math.min(152, Math.max(106, Math.round(window.innerWidth * 0.13)));
+
+    for (let i = 0; i < 2; i++) {
+      const s = actorState[i];
+      const tgt = targets[i];
+      const elSet = actorEls[i];
+      if (!elSet.wrap) continue;
+
+      s.tx = tgt.x;
+      s.ty = tgt.y;
+
+      const dx = s.tx - s.x;
+      const dy = s.ty - s.y;
+      const dist = Math.hypot(dx, dy);
+
+      const speed = 1 - Math.exp(-dt * 2.9);
+      s.x += dx * speed;
+      s.y += dy * speed;
+
+      const isReacting = now < reactionUntil[i];
+      if (dist > 14) {
+        bothArrived = false;
+        if (!isReacting) setActorMode(i, 'walk');
+        if (Math.abs(dx) > 4) s.face = dx > 0 ? 1 : -1;
+      } else {
+        s.face = tgt.face;
+        if (!isReacting) {
+          if (phaseIndex === 2 && phaseElapsed > 2.3 && phaseElapsed < 3.2 && twirlTriggeredPhase !== cycleCount * 10 + i) {
+            twirlTriggeredPhase = cycleCount * 10 + i;
+            setActorMode(i, 'twirl');
+          } else if (!(phaseIndex === 2 && phaseElapsed > 2.3 && phaseElapsed < 3.2)) {
+            setActorMode(i, tgt.arriveMode);
+          }
+        }
+      }
+
+      if (!isReacting) {
+        setActorBubble(i, tgt.bubble, true);
+      }
+
+      // Gentle vertical hopping arc while traveling
+      const walkBob = dist > 14 ? Math.sin(now * 0.014 + i * 2) * 5 : 0;
+      elSet.wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, ${(s.y + walkBob).toFixed(1)}px, 0)`;
+      if (elSet.flip) {
+        elSet.flip.style.transform = `scaleX(${s.face})`;
+      }
+    }
+
+    if (duoDanceAura) {
+      if (plan.duoDance && bothArrived) {
+        const midX = (actorState[0].x + actorState[1].x) * 0.5 + sprW * 0.35;
+        const topY = Math.min(actorState[0].y, actorState[1].y) - 34;
+        duoDanceAura.style.transform = `translate3d(${midX.toFixed(1)}px, ${Math.max(8, topY).toFixed(1)}px, 0) scale(1)`;
+        duoDanceAura.classList.add('active');
+      } else {
+        duoDanceAura.classList.remove('active');
+      }
+    }
+
+    roamRafId = requestAnimationFrame(tickBestiesRoam);
+  }
+
+  function startBestiesRoam() {
+    if (!bestie1El || !bestie2El) return;
+    stopBestiesRoam();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const sprW = vw <= 520 ? 92 : Math.min(152, Math.max(106, Math.round(vw * 0.13)));
+    actorState[0].x = Math.max(16, vw * 0.1);
+    actorState[0].y = Math.max(20, vh * 0.36);
+    actorState[0].face = 1;
+    actorState[1].x = Math.max(16, vw - sprW - vw * 0.1);
+    actorState[1].y = Math.max(20, vh * 0.24);
+    actorState[1].face = -1;
+
+    bestie1El.style.transform = `translate3d(${actorState[0].x.toFixed(1)}px, ${actorState[0].y.toFixed(1)}px, 0)`;
+    bestie2El.style.transform = `translate3d(${actorState[1].x.toFixed(1)}px, ${actorState[1].y.toFixed(1)}px, 0)`;
+    if (bestie1Flip) bestie1Flip.style.transform = 'scaleX(1)';
+    if (bestie2Flip) bestie2Flip.style.transform = 'scaleX(-1)';
+    setActorMode(0, 'idle');
+    setActorMode(1, 'peek');
+    setActorBubble(0, 'Hii Laluuuu! 💗', true);
+    setActorBubble(1, 'Guess our code! ✌️', true);
+
+    roamStartTime = performance.now();
+    roamLastTime = roamStartTime;
+    twirlTriggeredPhase = -1;
+    roamRafId = requestAnimationFrame(tickBestiesRoam);
+  }
+
+  function stopBestiesRoam() {
+    if (roamRafId) {
+      cancelAnimationFrame(roamRafId);
+      roamRafId = null;
+    }
+    if (duoDanceAura) duoDanceAura.classList.remove('active');
+  }
+
+  function reactBestiesOnPin(count) {
+    const now = performance.now();
+    const quips = ['Ooh nice! ✨', 'Keep going! 💗', 'One more!! 🎀', 'Unlocking... 🔓'];
+    reactionUntil[0] = now + 900;
+    reactionUntil[1] = now + 900;
+    setActorMode(0, 'jump');
+    setActorMode(1, 'jump');
+    setActorBubble(0, quips[Math.min(3, count - 1)], true);
+  }
+
+  function celebrateBestiesUnlock() {
+    const now = performance.now();
+    reactionUntil[0] = now + 1200;
+    reactionUntil[1] = now + 1200;
+    setActorMode(0, 'twirl');
+    setActorMode(1, 'twirl');
+    setActorBubble(0, 'YAYYY!! 🎉', true);
+    setActorBubble(1, 'Open the cloth!! 🎀', true);
+  }
+
+  [bestie1El, bestie2El].forEach((el, idx) => {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      reactionUntil[idx] = performance.now() + 1500;
+      const line = funnyTapLines[Math.floor(Math.random() * funnyTapLines.length)];
+      setActorMode(idx, idx === 0 ? 'jump' : 'twirl');
+      setActorBubble(idx, line, true);
+    });
+  });
+
+  window.openSurpriseEntranceFlow = function () {
+    clearTimeout(closeFlowTimeout);
+    clearTimeout(finalizeFlowTimeout);
+    clearTimeout(pinTransitionTimeout);
+    isCheckingPin = false;
+    curtainsOpened = false;
+    clearEnteredPin();
+    if (lockHintReveal) lockHintReveal.classList.add('hidden');
+    if (curtainStage) curtainStage.classList.remove('curtains-open');
+    flowRoot.classList.remove('hidden', 'flow-closing');
+    flowRoot.setAttribute('aria-hidden', 'false');
+    activateGate(introGate);
+  };
+
+  window.resetSurpriseEntranceFlow = function () {
+    clearTimeout(closeFlowTimeout);
+    clearTimeout(finalizeFlowTimeout);
+    clearTimeout(pinTransitionTimeout);
+    stopBestiesRoam();
+    isCheckingPin = false;
+    curtainsOpened = false;
+    clearEnteredPin();
+    if (lockHintReveal) lockHintReveal.classList.add('hidden');
+    if (curtainStage) curtainStage.classList.remove('curtains-open');
+    flowRoot.classList.add('hidden');
+    flowRoot.classList.remove('flow-closing');
+    flowRoot.setAttribute('aria-hidden', 'true');
+    activateGate(introGate);
+  };
+}
+
+/* ==========================================================================
+   0C. Full-Screen Funny 3D Animated Moving & Dancing Character (Single Character)
+   ========================================================================== */
+function initSurprisesDanceStage() {
+  const stage = document.getElementById('surprisesDanceStage');
+  const wrap = document.getElementById('stageCrew1');
+  const flip = document.getElementById('stageCrew1Flip');
+  const anim = document.getElementById('stageCrew1Anim');
+  const bubble = document.getElementById('stageCrew1Bubble');
+
+  if (!stage || !wrap) return;
+
+  const actor = { x: 28, y: 220, face: 1, mode: '', text: '' };
+  let rafId = null;
+  let lastT = 0;
+  let startT = 0;
+  let cheerUntil = 0;
+  let isStageActive = false;
+
+  function setMode(mode) {
+    if (!anim || actor.mode === mode) return;
+    actor.mode = mode;
+    anim.classList.remove('mode-dance', 'mode-walk', 'mode-pogo', 'mode-shimmy', 'mode-moonwalk', 'mode-peek');
+    anim.classList.add(`mode-${mode}`);
+  }
+
+  function setBubble(text) {
+    if (!bubble) return;
+    if (text && actor.text !== text) {
+      actor.text = text;
+      bubble.textContent = text;
+    }
+    bubble.classList.toggle('visible', Boolean(text));
+  }
+
+  function clamp(val, min, max) {
+    if (min > max) return min;
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function getTarget(beat) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const actW = Math.max(82, wrap.offsetWidth || (vw <= 720 ? 74 : 112));
+    const actH = Math.max(120, wrap.offsetHeight || (vw <= 720 ? 132 : 194));
+
+    // Safe margins so character + bubble + 360 spin NEVER clip off any screen edge
+    const padX = vw <= 720 ? 14 : 28;
+    const topSafeY = 92;
+    const botSafeY = Math.max(topSafeY + 20, vh - actH - 28);
+    const midSafeY = clamp(vh * 0.48 - actH * 0.5, topSafeY, botSafeY);
+
+    const activePanel = document.querySelector('.stage-panel.active');
+    const container = activePanel ? activePanel.querySelector('.container') : null;
+    const rect = container ? container.getBoundingClientRect() : null;
+
+    // Prefer spacious left/right wings beside content container
+    const leftX = rect && rect.left > actW + 32
+      ? clamp(rect.left * 0.5 - actW * 0.5, padX, rect.left - actW - 18)
+      : padX;
+    const rightX = rect && (vw - rect.right) > actW + 32
+      ? clamp(rect.right + (vw - rect.right) * 0.5 - actW * 0.5, rect.right + 18, vw - actW - padX)
+      : Math.max(padX, vw - actW - padX);
+
+    if (beat === 0) {
+      return { x: leftX, y: midSafeY, mode: 'dance', face: 1, text: 'Party time!! 💃' };
+    }
+    if (beat === 1) {
+      return { x: rightX, y: topSafeY + 12, mode: 'moonwalk', face: -1, text: 'Moonwalkin~ 🌙' };
+    }
+    if (beat === 2) {
+      return { x: rightX, y: botSafeY, mode: 'shimmy', face: -1, text: 'Jelly wiggle!! 😆' };
+    }
+    if (beat === 3) {
+      return { x: leftX, y: botSafeY, mode: 'pogo', face: 1, text: 'Boing boing!! 🐰' };
+    }
+    return { x: leftX, y: topSafeY + 16, mode: 'peek', face: 1, text: 'Tap every card! 👀' };
+  }
+
+  function tick(now) {
+    if (!isStageActive || stage.classList.contains('hidden')) {
+      rafId = null;
+      return;
+    }
+
+    const dt = Math.min(0.05, Math.max(0.008, (now - lastT) / 1000));
+    lastT = now;
+
+    const sec = (now - startT) / 1000;
+    const beatDur = 4.4;
+    const beat = Math.floor(sec / beatDur) % 5;
+    const t = getTarget(beat);
+    const cheering = now < cheerUntil;
+
+    const dx = t.x - actor.x;
+    const dy = t.y - actor.y;
+    const dist = Math.hypot(dx, dy);
+    const step = 1 - Math.exp(-dt * 2.4);
+    actor.x += dx * step;
+    actor.y += dy * step;
+
+    if (dist > 16) {
+      if (!cheering) setMode(beat === 1 ? 'moonwalk' : 'walk');
+      if (Math.abs(dx) > 4) actor.face = dx > 0 ? 1 : -1;
+    } else {
+      actor.face = t.face;
+      if (!cheering) setMode(t.mode);
+    }
+
+    if (!cheering) setBubble(t.text);
+
+    // Clamp final rendered position inside safe viewport every frame
+    const actW = Math.max(82, wrap.offsetWidth || 110);
+    const actH = Math.max(120, wrap.offsetHeight || 190);
+    const drawX = clamp(actor.x, 14, Math.max(14, window.innerWidth - actW - 14));
+    const hopArc = dist > 16 ? Math.sin(now * 0.015) * 6 : 0;
+    const drawY = clamp(actor.y + hopArc, 86, Math.max(86, window.innerHeight - actH - 18));
+
+    wrap.style.transform = `translate3d(${drawX.toFixed(1)}px, ${drawY.toFixed(1)}px, 0)`;
+    if (flip) flip.style.transform = `scaleX(${actor.face})`;
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  window.setSurprisesDanceActive = function (active) {
+    isStageActive = Boolean(active);
+    stage.classList.toggle('hidden', !isStageActive);
+    if (isStageActive) {
+      actor.x = 28;
+      actor.y = clamp(window.innerHeight * 0.45, 92, Math.max(92, window.innerHeight - 220));
+      actor.face = 1;
+      wrap.style.transform = `translate3d(${actor.x.toFixed(1)}px, ${actor.y.toFixed(1)}px, 0)`;
+      if (flip) flip.style.transform = 'scaleX(1)';
+      setMode('dance');
+      setBubble('Party time!! 💃');
+      startT = performance.now();
+      lastT = startT;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  window.onSurpriseStageChanged = function (stageNum) {
+    stage.classList.toggle('movie-dim', stageNum === 5);
+    window.boostDanceCrewCheer(stageNum === 3 ? 'Two surprises in one!! 🎀' : stageNum === 6 ? 'Happy 25th Finale!! 🎂' : 'Ooh next surprise!! ✨');
+  };
+
+  window.boostDanceCrewCheer = function (customLine) {
+    if (!isStageActive) return;
+    cheerUntil = performance.now() + 1700;
+    setMode('pogo');
+    setBubble(customLine || 'YAYY!! 🎉');
+  };
+
+  // Start immediately if splash was skipped or already hidden
+  const splash = document.getElementById('birthdaySplashScreen');
+  const flow = document.getElementById('surpriseEntranceFlow');
+  if (splash && splash.style.display === 'none' && (!flow || flow.classList.contains('hidden'))) {
+    window.setSurprisesDanceActive(true);
+  }
+}
+
+/* ==========================================================================
+   1. Multi-Stage Navigation Engine (6 Sequential Surprises)
    ========================================================================== */
 let currentStage = 1;
-const totalStages = 7;
+const totalStages = 6;
 
 const stageTitles = {
   1: "Surprise 1: A Little Letter",
   2: "Surprise 2: Seven Years of Us",
-  3: "Surprise 3: Our Little Nicknames",
+  3: "Surprise 3: Nicknames & Why You're Special",
   4: "Surprise 4: A Little Gift for You",
-  5: "Surprise 5: Why You Are So Special",
-  6: "Surprise 6: Our Friendship Movie",
-  7: "Surprise 7: My Forever Person"
+  5: "Surprise 5: Our Friendship Movie",
+  6: "Surprise 6: My Forever Person"
 };
 
 function initStageNavigation() {
@@ -540,7 +1248,6 @@ function initStageNavigation() {
   const toStage4Btn = document.getElementById('toStage4Btn');
   const toStage5Btn = document.getElementById('toStage5Btn');
   const toStage6Btn = document.getElementById('toStage6Btn');
-  const toStage7Btn = document.getElementById('toStage7Btn');
   const replayMovieBtn = document.getElementById('replayMovieBtn');
   const restartAllSurprisesBtn = document.getElementById('restartAllSurprisesBtn');
 
@@ -557,7 +1264,7 @@ function initStageNavigation() {
       }
     }
 
-    // Update Progress Indicator (7 hearts)
+    // Update Progress Indicator (6 hearts)
     if (progressText) {
       progressText.textContent = `Surprise ${currentStage} of ${totalStages}`;
     }
@@ -597,8 +1304,12 @@ function initStageNavigation() {
     currentStage = stageNum;
     updateStageUI();
 
-    // Auto-start movie when entering Surprise 6
-    if (currentStage === 6) {
+    if (typeof window.onSurpriseStageChanged === 'function') {
+      window.onSurpriseStageChanged(currentStage);
+    }
+
+    // Auto-start movie when entering Surprise 5
+    if (currentStage === 5) {
       startFriendshipMovie();
     }
   }
@@ -623,7 +1334,7 @@ function initStageNavigation() {
   if (toStage3Btn) {
     toStage3Btn.addEventListener('click', () => {
       goToStage(3);
-      showToast('Surprise 3: Our Little Nicknames 🎀');
+      showToast('Surprise 3: Nicknames & Why You Are So Special 🎀');
     });
   }
 
@@ -637,21 +1348,14 @@ function initStageNavigation() {
   if (toStage5Btn) {
     toStage5Btn.addEventListener('click', () => {
       goToStage(5);
-      showToast('Surprise 5: Why You Are So Special 🌸');
+      showToast('Surprise 5: Our Friendship Movie 🎬✨');
     });
   }
 
   if (toStage6Btn) {
     toStage6Btn.addEventListener('click', () => {
       goToStage(6);
-      showToast('Surprise 6: Our Friendship Movie 🎬✨');
-    });
-  }
-
-  if (toStage7Btn) {
-    toStage7Btn.addEventListener('click', () => {
-      goToStage(7);
-      showToast('Surprise 7: My Forever Person 🤍');
+      showToast('Surprise 6: My Forever Person 🤍');
       if (triggerConfettiBurst) {
         triggerConfettiBurst(window.innerWidth / 2, window.innerHeight / 3);
       }
@@ -661,7 +1365,7 @@ function initStageNavigation() {
   // Final Action Buttons
   if (replayMovieBtn) {
     replayMovieBtn.addEventListener('click', () => {
-      goToStage(6);
+      goToStage(5);
       replayMovieFromStart();
       showToast('Replaying Our Friendship Movie 🎬✨');
     });
@@ -670,7 +1374,7 @@ function initStageNavigation() {
   if (restartAllSurprisesBtn) {
     restartAllSurprisesBtn.addEventListener('click', () => {
       goToStage(1);
-      showToast('Restarting all seven surprises from the beginning 🎀');
+      showToast('Restarting all six surprises from the beginning 🎀');
     });
   }
 
@@ -1109,6 +1813,9 @@ function initNicknameFlipCards() {
     function toggleFlip() {
       const isFlipped = card.classList.toggle('flipped');
       card.setAttribute('aria-expanded', isFlipped ? 'true' : 'false');
+      if (isFlipped && typeof window.boostDanceCrewCheer === 'function') {
+        window.boostDanceCrewCheer('Cutest nickname!! 🧸');
+      }
     }
 
     card.addEventListener('click', toggleFlip);
@@ -1167,6 +1874,9 @@ function initReasonCards() {
     function toggleCard() {
       const isOpen = card.classList.toggle('open');
       card.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen && typeof window.boostDanceCrewCheer === 'function') {
+        window.boostDanceCrewCheer('Sooo true!! 💗');
+      }
     }
 
     card.addEventListener('click', toggleCard);
@@ -1384,7 +2094,7 @@ function initFinaleCakeSurprise() {
   if (!cakeBtn || !wishCard || !wishText) return;
 
   const cakeWishes = [
-    "Close your eyes and make your 25th wish, Lalasa — whatever your heart asks for today, I hope life gives you all of it and more. 💗",
+    "Close your eyes and make your 25th wish, Laluuuu — whatever your heart asks for today, I hope life gives you all of it and more. 💗",
     "May your 25th year bring soft mornings, loud laughter, peaceful nights, and endless love, Babeee.",
     "Seven years down and so many birthdays ahead — thank you for always being my favorite person, Nana.",
     "No matter how many candles glow on this cake, you will always shine brightest in my life, Bangaram.",
@@ -1416,7 +2126,7 @@ function initFinaleCakeSurprise() {
       triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
     }
 
-    showToast('Make a 25th birthday wish, Lalasa! 🎂');
+    showToast('Make a 25th birthday wish, Laluuuu! 🎂');
   });
 }
 

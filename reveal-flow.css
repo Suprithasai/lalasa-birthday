@@ -1,0 +1,1330 @@
+/* ==========================================================================
+   SCENE 1 LOADER + NIGHT-HUD + LOCK SCREEN 3D BESTIES OVERRIDES
+   Loaded after styles.css so open editor tabs cannot revert these fixes.
+   ========================================================================== */
+
+/* Night-Theme Frosted Glass Top HUD (Centered Dots Only) */
+.birthday-splash-screen .splash-top-hud {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.birthday-splash-screen .scene-milestones {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 0.5rem;
+}
+
+.birthday-splash-screen .scene-dot {
+  width: 7px;
+  height: 7px;
+  background: rgba(255, 200, 220, 0.28);
+}
+
+.birthday-splash-screen .scene-dot.active {
+  width: 20px;
+  background: linear-gradient(135deg, #ff85ad 0%, #ffd166 100%);
+  box-shadow: 0 0 10px rgba(255, 145, 185, 0.75);
+}
+
+/* Scene 1: Ultra-Simple Minimalist Starry Night Opening */
+.birthday-splash-screen {
+  padding-top: clamp(1rem, 2.8vh, 1.5rem);
+}
+
+.scene1-nebula-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(640px, 88vw);
+  height: min(400px, 58vh);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 118, 168, 0.11) 0%, rgba(168, 122, 255, 0.06) 46%, transparent 72%);
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+.scene1-hero-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 2.6vh, 1.75rem);
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1rem 1.25rem;
+  box-sizing: border-box;
+}
+
+.opening-mini-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  animation: scene1GentleRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scene1-progress-wrap {
+  width: min(300px, 84vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.scene1-progress-track {
+  width: 100%;
+  height: 3.5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
+}
+
+.scene1-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff85ad 0%, #ffb3c6 50%, #ffd166 100%);
+  transition: width 0.15s linear;
+  position: relative;
+  box-shadow: 0 0 10px rgba(255, 145, 185, 0.7);
+}
+
+.scene1-loading-meta {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.scene1-loading-label {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(255, 226, 238, 0.78);
+  letter-spacing: 0.45px;
+}
+
+.scene1-timer-sep {
+  color: rgba(255, 209, 102, 0.55);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.scene1-timer-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: rgba(255, 215, 130, 0.9);
+  letter-spacing: 0.4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Clean Delicate Calligraphy Happy Birthday Wish Underneath */
+.opening-wish-direct {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 640px;
+  padding: 0 0.75rem;
+  overflow: visible;
+}
+
+.cinema-scene.scene-1 .opening-wish-title {
+  opacity: 1;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.38rem, 2.8vw, 1.88rem);
+  line-height: 1.18;
+  font-weight: 500;
+  color: rgba(255, 240, 246, 0.92);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.5px;
+  padding: 0 0.25rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  animation: scene1GentleRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.wish-line-top {
+  display: block;
+}
+
+.cinema-scene.scene-1 .opening-name-glow {
+  display: inline-block;
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-size: clamp(2.15rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.24;
+  padding: 0.08em 0.35em;
+  margin: -0.08em -0.35em;
+  color: #ffd166;
+  background: linear-gradient(120deg, #fff3c4 0%, #ffb3c6 50%, #ffd166 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 165, 195, 0.45));
+}
+
+.cinema-scene.scene-1 .opening-wish-message {
+  opacity: 1;
+  transform: none;
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: clamp(0.84rem, 1.35vw, 0.94rem);
+  font-weight: 500;
+  color: rgba(255, 228, 238, 0.84);
+  line-height: 1.68;
+  max-width: min(560px, 92vw);
+  margin: 0 auto;
+  letter-spacing: 0.2px;
+  text-wrap: balance;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  animation: scene1GentleRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+/* Ensure new Scene 3 (Affirmations) enters crisply without old polaroid delays */
+.cinema-scene.scene-3.active .scene-headline { transition-delay: 0.35s; }
+.cinema-scene.scene-3.active .scene-description { transition-delay: 0.65s; }
+
+@keyframes scene1GentleRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbHaloBreathe {
+  from { transform: scale(0.95); opacity: 0.65; }
+  to   { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes orbSpinCW {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes orbSpinCCW {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+@keyframes orbHeartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+/* Lock Screen 3D Besties Stage: Visible On-Screen & Always Behind Clear Card Controls */
+.lock-aesthetic-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.lock-roam-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 980px;
+}
+
+.lock-stage-wrapper {
+  position: relative;
+  z-index: 6;
+}
+
+.roam-bestie-actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(8vw, 34vh, 0);
+  transform-style: flat;
+}
+
+#lockBestie2 {
+  transform: translate3d(calc(100vw - 8vw - 150px), 24vh, 0);
+}
+
+.roam-bestie-flip,
+.roam-bestie-anim {
+  transform-style: flat;
+}
+
+.roam-bestie-anim {
+  width: clamp(106px, 13vw, 152px);
+}
+
+.duo-dance-aura {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+}
+
+@media (max-width: 520px) {
+  .scene1-hero-stack { gap: 1rem; padding: 0 0.75rem 1rem; }
+  .scene1-progress-wrap { width: min(268px, 88vw); }
+  .scene1-loading-label { font-size: 0.72rem; }
+  .scene1-timer-text { font-size: 0.69rem; }
+  .opening-loader-orb { width: 66px; height: 66px; }
+  .cinema-scene.scene-1 .opening-wish-title { font-size: 1.32rem; margin-bottom: 0.65rem; }
+  .cinema-scene.scene-1 .opening-name-glow { font-size: 2.05rem; }
+  .cinema-scene.scene-1 .opening-wish-message { font-size: 0.83rem; line-height: 1.6; max-width: 92vw; }
+  .roam-bestie-anim { width: 92px; }
+}
+
+@media (max-height: 640px) {
+  .scene1-hero-stack { gap: 0.85rem; padding-bottom: 0.75rem; }
+  .opening-loader-orb { width: 60px; height: 60px; }
+  .opening-mini-loader { gap: 0.45rem; }
+  .cinema-scene.scene-1 .opening-wish-title { margin-bottom: 0.55rem; }
+}
+
+/* Gate A Arched Title Fix (Ensure Full Text Fits Inside Curve Without Clipping) */
+.arched-title-svg {
+  width: min(460px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+.arched-title-text {
+  font-family: 'Fredoka', 'Quicksand', 'Plus Jakarta Sans', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  fill: #8d1b1b;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   GATE C OVERRIDES: Curved "HOW DARE YOU!!" Arc + Compact 360 3D Spin
+   ========================================================================== */
+.how-dare-card {
+  gap: 0.15rem;
+  padding: 1.45rem 1.4rem 1.7rem;
+  overflow: visible;
+}
+
+.how-dare-title-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -0.65rem;
+  animation: comicRagePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.how-dare-arc-svg {
+  width: min(350px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+.how-dare-arc-text {
+  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  fill: #a81224;
+  letter-spacing: 1.2px;
+  filter: drop-shadow(0 3px 6px rgba(168, 18, 36, 0.2));
+}
+
+@keyframes comicRagePop {
+  0%   { opacity: 0; transform: scale(0.65) translateY(8px); }
+  65%  { opacity: 1; transform: scale(1.06) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.stage-3d-spinner {
+  width: 100%;
+  min-height: 148px;
+  perspective: 880px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0 0.65rem;
+  margin: 0.1rem 0 0.25rem;
+  overflow: visible;
+}
+
+.figurine-3d-play-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: figurineCircularLoop 3.6s linear infinite;
+}
+
+.figurine-3d-rig {
+  position: relative;
+  width: clamp(86px, 14vw, 106px);
+  animation: figurineContinuousSpin360 2.4s linear infinite;
+  z-index: 2;
+}
+
+.chibi-angry-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 10px 14px rgba(135, 22, 38, 0.24));
+}
+
+.figurine-floor-shadow,
+.figurine-loading-ring {
+  display: none !important;
+}
+
+@keyframes figurineCircularLoop {
+  0%   { transform: translate(0px, -6px); }
+  25%  { transform: translate(20px, 3px); }
+  50%  { transform: translate(0px, 8px); }
+  75%  { transform: translate(-20px, 3px); }
+  100% { transform: translate(0px, -6px); }
+}
+
+@keyframes figurineContinuousSpin360 {
+  0%   { transform: perspective(760px) rotateY(-14deg) rotateZ(0deg) scale(1); }
+  25%  { transform: perspective(760px) rotateY(14deg) rotateZ(90deg) scale(1.04); }
+  50%  { transform: perspective(760px) rotateY(-14deg) rotateZ(180deg) scale(1); }
+  75%  { transform: perspective(760px) rotateY(14deg) rotateZ(270deg) scale(1.04); }
+  100% { transform: perspective(760px) rotateY(-14deg) rotateZ(360deg) scale(1); }
+}
+
+/* ==========================================================================
+   COMBINED SURPRISE 3 (Nicknames + Why You Are So Special) Dual-Chapter Layout
+   ========================================================================== */
+#main-content.stages-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.combined-stage3-container {
+  max-width: 1020px;
+}
+
+.combined-chapter-block {
+  margin-bottom: 1rem;
+}
+
+.chapter-ribbon-header {
+  margin-bottom: 1.25rem;
+}
+
+.chapter-pill {
+  display: inline-block;
+  font-size: 1.28rem;
+  color: #a63a5a;
+  background: rgba(255, 240, 245, 0.92);
+  border: 1.5px solid #f4bfd2;
+  padding: 0.28rem 1.25rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(190, 90, 120, 0.08);
+  margin-bottom: 0.45rem;
+}
+
+.combined-nicknames-grid {
+  margin-top: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.stage3-chapter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem auto 1.65rem;
+  max-width: 680px;
+}
+
+.stage3-chapter-divider .divider-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(206, 104, 119, 0.45), transparent);
+}
+
+.stage3-chapter-divider .divider-heart {
+  font-size: 1.25rem;
+  color: #ce6877;
+  white-space: nowrap;
+}
+
+.combined-reasons-grid {
+  margin-top: 0.4rem;
+}
+
+/* ==========================================================================
+   FULL-SCREEN FUNNY 3D ANIMATED DANCE & ROAM CREW (Across Surprises Background)
+   ========================================================================== */
+.surprises-dance-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 960px;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.surprises-dance-stage.hidden {
+  display: none !important;
+}
+
+.surprises-dance-stage.movie-dim {
+  opacity: 0.22;
+}
+
+.crew-actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  transform: translate3d(4vw, 68vh, 0);
+}
+
+.crew-speech-bubble {
+  margin-bottom: 4px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #f4a4c0;
+  color: #9e2752;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(176, 62, 104, 0.14);
+  opacity: 0;
+  transform: translateY(4px) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.crew-speech-bubble.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.crew-flip {
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crew-anim {
+  display: block;
+  width: clamp(78px, 8.8vw, 108px);
+  transform-origin: center center;
+}
+
+.crew-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 14px rgba(164, 52, 95, 0.18));
+  user-select: none;
+}
+
+.crew-anim.mode-dance    { animation: crewDiscoGroove 0.78s ease-in-out infinite; }
+.crew-anim.mode-walk     { animation: crewBouncyWalk 0.36s ease-in-out infinite alternate; }
+.crew-anim.mode-pogo     { animation: crewFunnyPogo 0.62s cubic-bezier(0.28, 0.84, 0.42, 1) infinite; }
+.crew-anim.mode-shimmy   { animation: crewSillyShimmy 0.52s ease-in-out infinite; }
+.crew-anim.mode-moonwalk { animation: crewMoonwalkSlide 0.55s ease-in-out infinite alternate; }
+.crew-anim.mode-peek     { animation: crewFunnyPeek 0.6s ease-in-out infinite alternate; }
+
+@keyframes crewDiscoGroove {
+  0%, 100% { transform: perspective(600px) translateY(0) rotateY(-20deg) rotateZ(-8deg) scale(1.04, 0.95); }
+  25%      { transform: perspective(600px) translateY(-14px) rotateY(8deg) rotateZ(5deg) scale(0.96, 1.06); }
+  50%      { transform: perspective(600px) translateY(0) rotateY(20deg) rotateZ(8deg) scale(1.04, 0.95); }
+  75%      { transform: perspective(600px) translateY(-12px) rotateY(-8deg) rotateZ(-5deg) scale(0.97, 1.05); }
+}
+
+@keyframes crewBouncyWalk {
+  0%   { transform: perspective(600px) translateY(0) rotateY(-14deg) rotateZ(-5deg) scale(1.03, 0.96); }
+  100% { transform: perspective(600px) translateY(-11px) rotateY(14deg) rotateZ(5deg) scale(0.97, 1.04); }
+}
+
+@keyframes crewFunnyPogo {
+  0%, 100% { transform: perspective(600px) translateY(0) scale(1.14, 0.86) rotateZ(-3deg); }
+  45%      { transform: perspective(600px) translateY(-28px) scale(0.93, 1.08) rotateY(16deg) rotateZ(7deg); }
+  70%      { transform: perspective(600px) translateY(-24px) scale(0.95, 1.06) rotateY(-12deg) rotateZ(-5deg); }
+}
+
+@keyframes crewSillyShimmy {
+  0%, 100% { transform: perspective(600px) translateY(0) skewX(-9deg) rotateY(-22deg) rotateZ(-7deg) scale(1.05, 0.95); }
+  50%      { transform: perspective(600px) translateY(-10px) skewX(9deg) rotateY(22deg) rotateZ(7deg) scale(0.96, 1.05); }
+}
+
+@keyframes crewMoonwalkSlide {
+  0%   { transform: perspective(600px) skewX(-8deg) translateY(0) rotateY(-18deg); }
+  100% { transform: perspective(600px) skewX(8deg) translateY(-7px) rotateY(18deg); }
+}
+
+@keyframes crewFunnyPeek {
+  0%   { transform: perspective(600px) rotateZ(-10deg) rotateY(-16deg); }
+  100% { transform: perspective(600px) rotateZ(10deg) rotateY(16deg) translateY(-5px); }
+}
+
+.crew-dance-aura {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 240, 246, 0.92);
+  border: 1.5px solid #f49ebb;
+  color: #b52b5e;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.crew-dance-aura.active {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .crew-anim { width: 62px; }
+  .crew-speech-bubble { font-size: 0.65rem; padding: 0.16rem 0.45rem; }
+  .stage3-chapter-divider { margin: 1.5rem auto 1.25rem; }
+}
+
+/* ==========================================================================
+   SURPRISE 1 WELCOME CARD: Latest Editorial Text Style & Tiny Cake Icon
+   ========================================================================== */
+.welcome-card .opening-name-ribbon {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.38rem 1.15rem;
+  letter-spacing: 0.35px;
+  margin-bottom: 1rem;
+}
+
+.welcome-card .hero-eyebrow {
+  font-family: 'Quicksand', var(--font-sans);
+  font-style: normal;
+  font-size: clamp(0.88rem, 1.45vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--color-blush-600);
+  margin-bottom: 0.55rem;
+}
+
+.welcome-card .hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  line-height: 1.24;
+  color: var(--color-text-main);
+  letter-spacing: 0.45px;
+  margin-bottom: 0.85rem;
+}
+
+.welcome-card .hero-name-highlight {
+  display: inline-block;
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(2.65rem, 5.4vw, 3.75rem);
+  line-height: 1.18;
+  padding: 0.06em 0.22em;
+  margin: -0.06em -0.08em;
+  background: linear-gradient(125deg, #b83b56 0%, #e0637c 55%, #b83b56 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(206, 104, 119, 0.22));
+}
+
+.welcome-card .hero-title .heart-pulse {
+  display: inline-block;
+  font-style: normal;
+  font-size: clamp(0.95rem, 1.6vw, 1.18rem);
+  line-height: 1;
+  vertical-align: middle;
+  margin-left: 0.14rem;
+  position: relative;
+  top: -0.14em;
+  filter: drop-shadow(0 2px 4px rgba(206, 104, 119, 0.16));
+}
+
+.welcome-card .hero-subheading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.16rem, 2.1vw, 1.42rem);
+  color: var(--color-blush-800);
+  line-height: 1.45;
+  max-width: 560px;
+  margin: 0 auto 1.65rem;
+}
+
+.welcome-card .opening-wishes-heading {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.48rem, 2.6vw, 1.85rem);
+  margin-bottom: 0.5rem;
+}
+
+.welcome-card .opening-wishes-text {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: clamp(0.92rem, 1.45vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.75;
+  max-width: 590px;
+}
+
+.welcome-card .countdown-eyebrow {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+}
+
+.welcome-card .countdown-target-date,
+.welcome-card .count-label,
+.welcome-card .envelope-hint,
+.welcome-card .celebration-text {
+  font-family: 'Quicksand', var(--font-sans);
+}
+
+.welcome-card .countdown-target-date {
+  font-size: 1.04rem;
+  font-weight: 600;
+}
+
+.welcome-card .count-value {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 2.25rem;
+}
+
+.welcome-card .envelope-hint {
+  font-style: normal;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.welcome-card .celebration-sparkles {
+  font-size: 1rem;
+}
+
+.welcome-card .celebration-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+}
+
+@media (max-width: 520px) {
+  .welcome-card .opening-name-ribbon { font-size: 0.78rem; padding: 0.34rem 0.95rem; }
+  .welcome-card .hero-eyebrow { font-size: 0.84rem; }
+  .welcome-card .hero-title { font-size: 1.62rem; }
+  .welcome-card .hero-name-highlight { font-size: 2.45rem; }
+  .welcome-card .hero-title .heart-pulse { font-size: 0.92rem; }
+  .welcome-card .hero-subheading { font-size: 1.1rem; margin-bottom: 1.35rem; }
+  .welcome-card .opening-wishes-heading { font-size: 1.42rem; }
+  .welcome-card .opening-wishes-text { font-size: 0.9rem; line-height: 1.68; }
+}
+
+/* ==========================================================================
+   ALL SURPRISES: UNIFIED EDITORIAL TYPOGRAPHY & SMALL REFINED ICONS
+   ========================================================================== */
+.mini-emoji-icon {
+  display: inline-block;
+  font-style: normal;
+  font-size: 0.68em;
+  line-height: 1;
+  vertical-align: middle;
+  margin-left: 0.1em;
+}
+
+/* Header, Progress Pill & Stage Navigation */
+.top-nav .journey-title {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.32rem;
+  letter-spacing: 0.2px;
+}
+
+.top-nav .progress-heart {
+  font-size: 0.76rem;
+}
+
+.top-nav .progress-heart.active {
+  transform: scale(1.16);
+}
+
+.top-nav .progress-text {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.stage-nav-strip .btn-nav-back {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.stage-nav-strip .nav-arrow {
+  width: 13px;
+  height: 13px;
+}
+
+.stage-nav-strip .stage-badge-tag {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: 0.3px;
+}
+
+/* Global Buttons, Section Headers & Quotes Across Stages 1–6 */
+.stages-wrapper .btn-primary,
+.stages-wrapper .btn-secondary,
+.stages-wrapper .btn-outline,
+.stages-wrapper .hero-action-btn,
+.stages-wrapper .finale-btn {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+}
+
+.stages-wrapper .hero-action-btn {
+  font-size: 1rem;
+  padding: 0.95rem 2.35rem;
+}
+
+.stages-wrapper .section-subtitle {
+  font-family: 'Quicksand', var(--font-sans);
+  font-style: normal;
+  font-size: clamp(0.88rem, 1.45vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.45px;
+  margin-bottom: 0.4rem;
+}
+
+.stages-wrapper .section-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3.6vw, 2.45rem);
+  line-height: 1.24;
+  letter-spacing: 0.35px;
+  margin-bottom: 0.7rem;
+}
+
+.stages-wrapper .section-quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.45;
+  margin-bottom: 0.4rem;
+}
+
+.stages-wrapper .section-subquote {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.34rem);
+  margin-bottom: 0.75rem;
+}
+
+.stages-wrapper .section-desc {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: clamp(0.9rem, 1.45vw, 0.98rem);
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* Stage 1 Envelope Seal & Unfolded Letter */
+.welcome-card .opening-name-ribbon .ribbon-bow {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.welcome-card .envelope-wax-seal {
+  font-size: 0.9rem;
+}
+
+.unfolded-letter-card .letter-opener {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.72rem, 3.2vw, 2.15rem);
+}
+
+.unfolded-letter-card .letter-body-text p {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: clamp(0.94rem, 1.5vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.82;
+}
+
+.unfolded-letter-card .letter-body-text .letter-highlight {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.52rem);
+}
+
+.unfolded-letter-card .letter-sweet-end {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.6vw, 1.75rem);
+}
+
+/* Stage 2: 16 Polaroids, Filters & Lightbox */
+.scrapbook-filter-bar .scrapbook-filter-btn,
+.polaroid-card .btn-picker,
+.polaroid-card .btn-reset-photo,
+.polaroid-card .zoom-indicator,
+.polaroid-card .placeholder-text,
+.polaroid-card .placeholder-hint {
+  font-family: 'Quicksand', var(--font-sans);
+}
+
+.polaroid-card .polaroid-tag {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.12rem;
+}
+
+.polaroid-card .polaroid-caption {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.38;
+}
+
+.polaroid-card .placeholder-icon {
+  font-size: 0.92rem;
+}
+
+.photo-lightbox-modal .lightbox-tag {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.32rem;
+}
+
+.photo-lightbox-modal .lightbox-caption {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.24rem;
+}
+
+.photo-lightbox-modal .lightbox-close-btn {
+  width: 34px;
+  height: 34px;
+}
+
+.photo-lightbox-modal .lightbox-close-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Stage 3: Nicknames Flip Cards & Six Reasons */
+#stage3 .chapter-pill {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 0.25rem 1.1rem;
+}
+
+#stage3 .card-front-icon {
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+}
+
+#stage3 .card-front-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.38rem;
+  letter-spacing: 0.8px;
+}
+
+#stage3 .card-front-tap,
+#stage3 .card-back-quote {
+  font-family: 'Quicksand', var(--font-sans);
+}
+
+#stage3 .card-back-tag {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.22rem;
+}
+
+#stage3 .stage3-chapter-divider .divider-heart {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+#stage3 .reason-num {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.28rem;
+}
+
+#stage3 .reason-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+
+#stage3 .reason-toggle-icon {
+  font-size: 1.05rem;
+}
+
+#stage3 .reason-body p {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* Stage 4: Gift Box & Unboxed Keepsake Card */
+#stage4 .gift-bow {
+  font-size: 1rem;
+  top: -11px;
+}
+
+#stage4 .gift-tag-interactive {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+#stage4 .gift-hint {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+#stage4 .rising-heart-anim {
+  font-size: 0.92rem;
+}
+
+#stage4 .unboxed-sparkles {
+  font-size: 0.95rem;
+}
+
+#stage4 .unboxed-title {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.62rem, 3vw, 2rem);
+}
+
+#stage4 .unboxed-message {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.12rem, 2vw, 1.3rem);
+  line-height: 1.72;
+}
+
+#stage4 .second-note-text {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.28rem, 2.4vw, 1.5rem);
+}
+
+/* Stage 5: Friendship Movie Theatre */
+#stage5 .theatre-btn,
+#stage5 .theatre-time {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.8rem;
+}
+
+#stage5 .big-play-circle {
+  width: 44px;
+  height: 44px;
+  font-size: 1rem;
+  padding-left: 3px;
+}
+
+#stage5 .big-play-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.2vw, 1.38rem);
+}
+
+#stage5 .movie-caption-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+}
+
+/* Stage 6: Grand Finale Parchment, Cake Tribute & Orbit */
+#stage6 .stamp-badge .stamp-icon {
+  font-size: 0.68rem;
+}
+
+#stage6 .stamp-badge .stamp-text {
+  font-family: 'Quicksand', var(--font-sans);
+}
+
+#stage6 .letter-salutation {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.1vw, 2.22rem);
+}
+
+#stage6 .letter-subsalutation {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2vw, 1.46rem);
+}
+
+#stage6 .letter-body p {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.82;
+}
+
+#stage6 .letter-body .letter-highlight,
+#stage6 .letter-body .letter-highlight.handwriting {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+#stage6 .letter-sweet-wish {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.48rem;
+}
+
+#stage6 .handwriting-sign {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.58rem;
+}
+
+#stage6 .cake-card-eyebrow {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.24rem;
+}
+
+#stage6 .cake-tap-hint {
+  font-family: 'Quicksand', var(--font-sans);
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#stage6 .cake-wish-badge {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.12rem;
+}
+
+#stage6 .cake-wish-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.06rem;
+}
+
+#stage6 .seven-stars-orbit {
+  width: 92px;
+  height: 92px;
+}
+
+#stage6 .orbit-center-heart {
+  font-size: 0.88rem;
+}
+
+#stage6 .orbit-star {
+  font-size: 0.62rem;
+}
+
+#stage6 .orbit-caption {
+  font-family: 'Quicksand', var(--font-sans);
+  font-style: normal;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+#stage6 .banner-main {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.4vw, 1.82rem);
+}
+
+#stage6 .banner-sub {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Footer, Crew Bubble & Toast */
+.crew-speech-bubble,
+.toast-notification {
+  font-family: 'Quicksand', var(--font-sans);
+}
+
+.site-footer .footer-decor {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.28rem;
+}
+
+.site-footer .footer-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.28rem;
+}
+
+.site-footer .footer-quote,
+.site-footer .footer-copyright {
+  font-family: 'Quicksand', var(--font-sans);
+}
+
+@media (max-width: 520px) {
+  .top-nav .journey-title { font-size: 1.16rem; }
+  .top-nav .progress-heart { font-size: 0.7rem; }
+  .top-nav .progress-text { font-size: 0.75rem; }
+  .stages-wrapper .section-title { font-size: 1.65rem; }
+  .stages-wrapper .section-quote { font-size: 1.05rem; }
+  .unfolded-letter-card .letter-opener { font-size: 1.55rem; }
+  #stage6 .letter-salutation { font-size: 1.62rem; }
+  #stage6 .banner-main { font-size: 1.38rem; }
+}
+
+/* ==========================================================================
+   GATE D FIX: Opaque Dreamy Backdrop Behind Curtains So Surprise Screen Does
+   Not Bleed Through Behind "Here is your surprise!" Card
+   ========================================================================== */
+#curtainRevealGate.entrance-gate-curtain {
+  background: radial-gradient(circle at 50% 45%, #fff9fb 0%, #ffedf3 55%, #fcd9e5 100%);
+}
+
+#curtainRevealGate .curtain-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 190, 214, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 78% 72%, rgba(255, 224, 175, 0.3) 0%, transparent 48%);
+}
+
+#curtainRevealGate .curtain-tie-bow {
+  font-size: 1rem;
+}
+
+#curtainRevealGate .curtain-prompt-title {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.58rem, 3.4vw, 1.95rem);
+}
+
+#curtainRevealGate .curtain-prompt-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+#curtainRevealGate .open-cloth-btn {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+#curtainRevealGate .reveal-banner-pill {
+  font-family: 'Quicksand', var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+#curtainRevealGate .reveal-banner-title {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(2.05rem, 4.6vw, 2.75rem);
+}
+
+#curtainRevealGate .reveal-banner-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+}
+
+.surprise-entrance-flow.flow-closing #curtainRevealGate .curtain-reveal-banner {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}

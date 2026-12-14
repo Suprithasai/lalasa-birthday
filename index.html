@@ -11,64 +11,76 @@
   <!-- Google Fonts: Elegant Serif, Modern Sans, and Handwritten Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <!-- Preload Fairytale Splash Screen Images -->
-  <link rel="preload" as="image" href="asserts/fairytale_teddy.jpg">
+  <!-- Preload Reveal Flow Images -->
+  <link rel="preload" as="image" href="asserts/chibi_dance_girl.jpg">
+  <link rel="preload" as="image" href="asserts/bestie3d_char_1.png">
+  <link rel="preload" as="image" href="asserts/bestie3d_char_2.png">
+  <link rel="preload" as="image" href="asserts/angry_3d_char.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reveal-flow.css">
 </head>
 <body>
   <!-- ======================================================================
        MAGICAL 25th BIRTHDAY SPLASH SCREEN (Dreamy Pinterest Aesthetic)
        ====================================================================== -->
-  <aside id="birthdaySplashScreen" class="birthday-splash-screen" role="dialog" aria-modal="true" aria-label="Lalasa's 25th Birthday Fairytale Movie">
+  <aside id="birthdaySplashScreen" class="birthday-splash-screen" role="dialog" aria-modal="true" aria-label="Laluuuu's 25th Birthday Fairytale Movie">
     
     <!-- Dynamic Cinematic Canvas for Supernova, Butterflies, Balloons, Petals, Fireflies & Confetti -->
     <canvas id="splashCinemaCanvas" class="splash-cinema-canvas" aria-hidden="true"></canvas>
 
-    <!-- Top Minimalist Aesthetic Header -->
+    <!-- Top Minimalist Aesthetic Header (Centered Story Dots Only) -->
     <header class="splash-top-hud">
-      <!-- Left: Simple Aesthetic Brand Pill -->
-      <div class="hud-brand">
-        <span class="hud-magic-icon" aria-hidden="true">🎀</span>
-        <span class="hud-brand-title handwriting">For Lalasa</span>
-      </div>
-
-      <!-- Center: Minimalist Glowing Story Dots (Zero Numbers) -->
+      <!-- Center: Minimalist Glowing Story Dots (5 Moments) -->
       <div class="hud-scene-tracker">
         <div class="scene-milestones" id="sceneMilestones" role="navigation" aria-label="Fairytale Chapters">
           <button type="button" class="scene-dot active" data-scene="1" title="The Magical Beginning" aria-label="Scene 1: The Magical Beginning"></button>
           <button type="button" class="scene-dot" data-scene="2" title="The Floating Dream World" aria-label="Scene 2: The Floating Dream World"></button>
-          <button type="button" class="scene-dot" data-scene="3" title="Seven Years of Memories" aria-label="Scene 3: Seven Years of Memories"></button>
-          <button type="button" class="scene-dot" data-scene="4" title="Pure Magic Moments" aria-label="Scene 4: Pure Magic Moments"></button>
-          <button type="button" class="scene-dot" data-scene="5" title="The Garden of Seven Stars" aria-label="Scene 5: The Garden of Seven Stars"></button>
-          <button type="button" class="scene-dot" data-scene="6" title="The Final Surprise" aria-label="Scene 6: The Final Surprise"></button>
+          <button type="button" class="scene-dot" data-scene="3" title="Pure Magic Moments" aria-label="Scene 3: Pure Magic Moments"></button>
+          <button type="button" class="scene-dot" data-scene="4" title="The Garden of Seven Stars" aria-label="Scene 4: The Garden of Seven Stars"></button>
+          <button type="button" class="scene-dot" data-scene="5" title="The Final Surprise" aria-label="Scene 5: The Final Surprise"></button>
         </div>
         <div class="scene-label-wrap">
           <span class="scene-name-tag handwriting" id="sceneNameTag">The Magical Beginning</span>
         </div>
-      </div>
-
-      <!-- Right: Simple Aesthetic Skip Pill -->
-      <div class="hud-actions">
-        <button type="button" class="splash-skip-btn" id="splashSkipBtn" aria-label="Skip fairytale movie and enter surprises directly">
-          <span>Open Surprises</span>
-          <span class="skip-arrow" aria-hidden="true">→</span>
-        </button>
       </div>
     </header>
 
     <!-- Center Cinematic Stage with 6 Dynamic Scenes -->
     <div class="splash-cinema-stage">
       
-      <!-- SCENE 1 — THE MAGICAL BEGINNING (0–15s) -->
+      <!-- SCENE 1 — THE MAGICAL BEGINNING (0–8s) -->
       <div class="cinema-scene scene-1 active" id="cinemaScene1">
-        <div class="scene-center-frame">
-          <div class="opening-wish-glass-card">
-            <span class="opening-wish-pill handwriting">A Special 25th Birthday Wish</span>
-            <h1 class="opening-wish-title">Happy 25th Birthday, <span class="opening-name-glow">Lalasa!</span> 🎂</h1>
-            <p class="opening-wish-message handwriting">
-              May your 25th year sparkle with endless smiles, soft moments, brightest dreams, and all the love in the world, my Babeee!
+        <div class="scene1-nebula-glow" aria-hidden="true"></div>
+        <div class="scene-center-frame scene1-hero-stack">
+          <!-- Minimalist Clean Night-Sky Progress Line -->
+          <div class="opening-mini-loader">
+            <div class="scene1-progress-wrap">
+              <div class="scene1-progress-track">
+                <div class="scene1-progress-fill" id="splashProgressFill" style="width: 0%;">
+                  <div class="hud-progress-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="scene1-loading-meta">
+                <span class="scene1-loading-label">Loading magic for Laluuuu</span>
+                <span class="scene1-timer-sep" aria-hidden="true">•</span>
+                <span class="scene1-timer-text" id="splashTimerBadge" aria-live="polite">00:00 / 00:40</span>
+              </div>
+            </div>
+            <span class="sr-only" id="hudLiveSeconds">001</span>
+            <span class="sr-only" id="splashPercentText">0%</span>
+            <span class="sr-only" id="splashStatusText">Loading your 25th Birthday Magic...</span>
+          </div>
+
+          <!-- Simple, Quiet Editorial Birthday Wish Underneath -->
+          <div class="opening-wish-direct">
+            <h1 class="opening-wish-title">
+              <span class="wish-line-top">Happy 25th Birthday,</span>
+              <span class="opening-name-glow">Laluuuu!</span>
+            </h1>
+            <p class="opening-wish-message">
+              May your 25th year sparkle with endless smiles, soft&nbsp;moments, brightest dreams, and all the love in the world, my&nbsp;Babeee!
             </p>
           </div>
         </div>
@@ -107,62 +119,13 @@
         </div>
       </div>
 
-      <!-- SCENE 3 — THE MEMORY MAGIC (30–45s) -->
+      <!-- SCENE 3 — PURE MAGIC & SWEET AFFIRMATIONS (16–24s) -->
       <div class="cinema-scene scene-3" id="cinemaScene3">
-        <div class="scene-center-frame memory-scene-layout">
-          <div class="memory-stage-grid">
-            <!-- Left Wing: 2 Spaced Polaroids (Zero Overlap) -->
-            <div class="polaroids-wing polaroids-wing-left" aria-hidden="true">
-              <div class="cloud-polaroid cp-left-top">
-                <div class="polaroid-mini-tape"></div>
-                <img src="asserts/bestie 1.png" alt="Memory 1">
-                <span class="handwriting">Year 1</span>
-              </div>
-              <div class="cloud-polaroid cp-left-bottom">
-                <div class="polaroid-mini-tape"></div>
-                <img src="asserts/bestie3.png" alt="Memory 3">
-                <span class="handwriting">Babeee</span>
-              </div>
-            </div>
-
-            <!-- Center Hero: Pixar Teddy Bear Holding Glowing Heart -->
-            <div class="memory-center-col">
-              <div class="teddy-hero-frame">
-                <div class="teddy-glow-circle" aria-hidden="true"></div>
-                <img src="asserts/fairytale_teddy.jpg" alt="Pixar-style Cute Fluffy Teddy Bear Holding Glowing Heart" class="teddy-illustration" />
-                <div class="teddy-heart-pulse-glow" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <!-- Right Wing: 2 Spaced Polaroids (Zero Overlap) -->
-            <div class="polaroids-wing polaroids-wing-right" aria-hidden="true">
-              <div class="cloud-polaroid cp-right-top">
-                <div class="polaroid-mini-tape"></div>
-                <img src="asserts/bestie2.png" alt="Memory 2">
-                <span class="handwriting">7 Years</span>
-              </div>
-              <div class="cloud-polaroid cp-right-bottom">
-                <div class="polaroid-mini-tape"></div>
-                <img src="asserts/bestie 4.png" alt="Memory 4">
-                <span class="handwriting">Forever</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="scene-text-card">
-            <h2 class="scene-headline handwriting">Seven Years of Us, Always in My Heart 🤍</h2>
-            <p class="scene-description handwriting">Through every laugh, every late-night conversation, and every memory, you feel like home, Nana...</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCENE 4 — PURE MAGIC & SWEET AFFIRMATIONS (45–60s) -->
-      <div class="cinema-scene scene-4" id="cinemaScene4">
         <div class="scene-center-frame">
           <div class="countdown-hero-card aesthetic-keepsake-card">
             <div class="countdown-card-glow" aria-hidden="true"></div>
             <div class="keepsake-heart-emblem" aria-hidden="true">💗</div>
-            <span class="keepsake-whisper handwriting">25 Magical Years of Lalasa</span>
+            <span class="keepsake-whisper handwriting">25 Magical Years of Laluuuu</span>
             <span class="sr-only" id="countdownHeroDisplay">60</span>
 
             <!-- Dynamic Revolving Sweet Affirmation Badges -->
@@ -177,8 +140,8 @@
         </div>
       </div>
 
-      <!-- SCENE 5 — THE BIG REVEAL (40–50s) -->
-      <div class="cinema-scene scene-5" id="cinemaScene5">
+      <!-- SCENE 4 — THE BIG REVEAL (24–32s) -->
+      <div class="cinema-scene scene-4" id="cinemaScene4">
         <div class="scene-center-frame garden-scene-layout">
           <!-- Celestial 7-Star Heart Loader (No Boxed Image Card) -->
           <div class="garden-celestial-loader">
@@ -200,19 +163,19 @@
 
             <div class="loader-pill-status">
               <span class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="handwriting">Aligning your 7 surprises</span>
+              <span class="handwriting">Aligning your 6 surprises</span>
             </div>
           </div>
 
           <div class="scene-text-card">
-            <h2 class="scene-headline handwriting">Seven Years, Seven Stars, Seven Surprises</h2>
+            <h2 class="scene-headline handwriting">Seven Years, Seven Stars, Magical Surprises</h2>
             <p class="scene-description handwriting">The garden is in full bloom, the stars have aligned, and the moment you've been waiting for is almost here...</p>
           </div>
         </div>
       </div>
 
-      <!-- SCENE 6 — THE FINAL SURPRISE (50–60s) -->
-      <div class="cinema-scene scene-6" id="cinemaScene6">
+      <!-- SCENE 5 — THE FINAL SURPRISE (32–40s) -->
+      <div class="cinema-scene scene-5" id="cinemaScene5">
         <div class="scene-center-frame final-surprise-layout">
           <!-- Animated 25th Celebration Cake Loader (No Boxed Image Card) -->
           <div class="cake-loader-stage">
@@ -257,47 +220,219 @@
 
     </div>
 
-    <!-- Bottom Minimal Aesthetic Progress Ribbon -->
-    <footer class="splash-bottom-hud">
-      <div class="hud-bottom-card">
-        <div class="hud-bottom-row">
-          <span class="sr-only" id="hudLiveSeconds">001</span>
-          <span class="sr-only" id="splashPercentText">0%</span>
+  </aside>
 
-          <div class="hud-progress-wrapper">
-            <div class="hud-progress-track">
-              <div class="hud-progress-fill" id="splashProgressFill" style="width: 0%;">
-                <div class="hud-progress-spark" id="hudProgressSpark" aria-hidden="true"></div>
-                <div class="hud-progress-sheen" aria-hidden="true"></div>
-              </div>
+  <!-- ======================================================================
+       POST-SPLASH INTERACTIVE REVEAL SEQUENCE
+       Gate A: Dancing Character Prompt -> Gate B: Aesthetic Besties Lock Screen
+       -> Gate C: How Dare You? -> Gate D: Cloth Curtain Reveal ("Here is your surprise!")
+       ====================================================================== -->
+  <div id="surpriseEntranceFlow" class="surprise-entrance-flow hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Birthday Surprise Reveal">
+
+    <!-- Step A: Gingham Story Prompt ("I have made something for you") -->
+    <section class="entrance-gate entrance-gate-intro active" id="introPromptGate" aria-labelledby="introArchedLabel">
+      <div class="gingham-outer-frame">
+        <div class="gingham-parchment-card">
+          <svg class="arched-title-svg" viewBox="0 0 520 112" aria-hidden="true">
+            <defs>
+              <path id="introArchPath" d="M 24,96 Q 260,8 496,96" />
+            </defs>
+            <text class="arched-title-text">
+              <textPath href="#introArchPath" startOffset="50%" text-anchor="middle">
+                I have made something for you
+              </textPath>
+            </text>
+          </svg>
+          <span class="sr-only" id="introArchedLabel">I have made something for you</span>
+
+          <div class="chibi-dance-stage" aria-hidden="true">
+            <div class="chibi-dance-mover">
+              <img src="asserts/chibi_dance_girl.jpg" alt="Cute dancing chibi girl character" class="chibi-dance-img">
             </div>
           </div>
 
-          <div class="splash-timer-mini" id="splashTimerBadge" aria-live="polite">00:00 / 01:00</div>
-        </div>
+          <p class="intro-question-text">Do you wanna see it?</p>
 
-        <div class="hud-status-line">
-          <span class="hud-status-text handwriting" id="splashStatusText">
-            Gathering 7 years of laughter &amp; memories for Lalasa...
-          </span>
+          <div class="intro-choice-actions">
+            <button type="button" class="gingham-choice-btn gingham-btn-yes" id="introYesBtn">
+              <span class="btn-gloss-highlight" aria-hidden="true"></span>
+              <span>YES</span>
+            </button>
+            <button type="button" class="gingham-choice-btn gingham-btn-no" id="introNoBtn">
+              <span class="btn-gloss-highlight" aria-hidden="true"></span>
+              <span>NO</span>
+            </button>
+          </div>
         </div>
       </div>
-    </footer>
+    </section>
 
-  </aside>
+    <!-- Step B: Aesthetic Cute Lock Screen with Moving Two Bestie Girls -->
+    <section class="entrance-gate entrance-gate-lock" id="aestheticLockGate" aria-labelledby="lockScreenHeading">
+      <div class="lock-aesthetic-backdrop" aria-hidden="true">
+        <span class="lock-soft-orb lock-orb-pink"></span>
+        <span class="lock-soft-orb lock-orb-lavender"></span>
+        <span class="lock-soft-orb lock-orb-peach"></span>
+      </div>
+
+      <div class="lock-stage-wrapper">
+        <div class="aesthetic-lock-card">
+          <div class="lock-mini-badge" aria-hidden="true">🔒</div>
+          <h2 class="lock-heading handwriting" id="lockScreenHeading">Secret Birthday Lock</h2>
+          <p class="lock-subtitle">Enter our 4-digit passcode to unlock Laluuuu's surprise</p>
+
+          <div class="lock-pin-dots" id="lockPinDots" aria-live="polite" aria-label="Entered passcode digits">
+            <span class="pin-dot" data-index="0"></span>
+            <span class="pin-dot" data-index="1"></span>
+            <span class="pin-dot" data-index="2"></span>
+            <span class="pin-dot" data-index="3"></span>
+          </div>
+
+          <div class="lock-clue-row">
+            <span class="lock-clue-pill">Clue: Babeee's Birthday (DDMM)</span>
+            <button type="button" class="lock-hint-toggle" id="lockHintBtn">Need a hint?</button>
+          </div>
+          <p class="lock-hint-reveal hidden" id="lockHintReveal">Passcode: <strong>2412</strong> (24 Dec 💗)</p>
+
+          <div class="lock-keypad-grid" id="lockKeypad" role="group" aria-label="Passcode keypad">
+            <button type="button" class="lock-key-btn" data-key="1">1</button>
+            <button type="button" class="lock-key-btn" data-key="2">2</button>
+            <button type="button" class="lock-key-btn" data-key="3">3</button>
+            <button type="button" class="lock-key-btn" data-key="4">4</button>
+            <button type="button" class="lock-key-btn" data-key="5">5</button>
+            <button type="button" class="lock-key-btn" data-key="6">6</button>
+            <button type="button" class="lock-key-btn" data-key="7">7</button>
+            <button type="button" class="lock-key-btn" data-key="8">8</button>
+            <button type="button" class="lock-key-btn" data-key="9">9</button>
+            <button type="button" class="lock-key-btn lock-key-action" data-action="clear" aria-label="Clear digits">Clear</button>
+            <button type="button" class="lock-key-btn" data-key="0">0</button>
+            <button type="button" class="lock-key-btn lock-key-action" data-action="back" aria-label="Delete last digit">⌫</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen-Wide Background-Free Bestie Characters Stage -->
+      <div class="lock-roam-stage" id="lockRoamStage">
+        <div class="duo-dance-aura" id="duoDanceAura">♪ 💗 ♫</div>
+
+        <button type="button" class="roam-bestie-actor" id="lockBestie1" tabindex="-1" aria-label="Cute 3D Bestie 1">
+          <span class="roam-speech-bubble" id="lockBestie1Bubble">Hii Laluuuu! 💗</span>
+          <span class="roam-bestie-flip" id="lockBestie1Flip">
+            <span class="roam-bestie-anim mode-idle" id="lockBestie1Anim">
+              <img src="asserts/bestie3d_char_1.png" alt="Cute 3D waving bestie character" class="roam-bestie-img">
+            </span>
+          </span>
+          <span class="roam-ground-shadow" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="roam-bestie-actor" id="lockBestie2" tabindex="-1" aria-label="Cute 3D Bestie 2">
+          <span class="roam-speech-bubble" id="lockBestie2Bubble">Guess the code! ✌️</span>
+          <span class="roam-bestie-flip" id="lockBestie2Flip">
+            <span class="roam-bestie-anim mode-idle" id="lockBestie2Anim">
+              <img src="asserts/bestie3d_char_2.png" alt="Cute 3D winking bestie character" class="roam-bestie-img">
+            </span>
+          </span>
+          <span class="roam-ground-shadow" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step C: "HOW DARE YOU!!" Dramatic Wrong PIN / NO Response Panel -->
+    <section class="entrance-gate entrance-gate-dare" id="howDareYouPanel" aria-labelledby="howDareHeading">
+      <div class="how-dare-card">
+        <!-- First: Curved Upward Semi-Circle Arc Typography ("HOW DARE YOU") -->
+        <div class="how-dare-title-wrap">
+          <svg class="how-dare-arc-svg" viewBox="0 0 380 102" aria-hidden="true">
+            <defs>
+              <path id="howDareArcPath" d="M 30,92 A 160,82 0 0,1 350,92" />
+            </defs>
+            <text class="how-dare-arc-text">
+              <textPath href="#howDareArcPath" startOffset="50%" text-anchor="middle">
+                HOW DARE YOU!!
+              </textPath>
+            </text>
+          </svg>
+          <h2 class="sr-only" id="howDareHeading">HOW DARE YOU!!</h2>
+        </div>
+
+        <!-- Center: Funny 3D Cartoon Character Continuous 360-Degree Playful Spin -->
+        <div class="stage-3d-spinner" aria-hidden="true">
+          <div class="figurine-3d-play-track">
+            <div class="figurine-3d-rig">
+              <img src="asserts/angry_3d_char.png" alt="Cute funny 3D cartoon character spinning 360 degrees" class="chibi-angry-img">
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub Text & Action Button -->
+        <p class="how-dare-subtitle" id="howDareSubtitle">Wrong passcode, Babeee! Try again properly!</p>
+        <button type="button" class="how-dare-retry-btn" id="howDareRetryBtn">Retry</button>
+      </div>
+    </section>
+
+    <!-- Step D: Main Screen Two Besties Cloth Curtain Reveal ("Here is your surprise!") -->
+    <section class="entrance-gate entrance-gate-curtain" id="curtainRevealGate" aria-labelledby="curtainPromptTitle">
+      <div class="curtain-stage" id="curtainStage">
+        <!-- Left & Right Pastel Pleated Cloth Curtains -->
+        <div class="curtain-panel curtain-left" aria-hidden="true">
+          <div class="curtain-valance-trim"></div>
+          <div class="curtain-tie-bow curtain-bow-left">🎀</div>
+        </div>
+        <div class="curtain-panel curtain-right" aria-hidden="true">
+          <div class="curtain-valance-trim"></div>
+          <div class="curtain-tie-bow curtain-bow-right">🎀</div>
+        </div>
+
+        <!-- Before Opening: Two Cute Bestie Characters Holding the Cloth -->
+        <div class="curtain-front-prompt" id="curtainFrontPrompt">
+          <div class="curtain-besties-duo">
+            <div class="curtain-besties-pair">
+              <img src="asserts/bestie3d_char_1.png" alt="3D Bestie character 1 holding surprise curtain" class="curtain-char-img curtain-char-left">
+              <img src="asserts/bestie3d_char_2.png" alt="3D Bestie character 2 holding surprise curtain" class="curtain-char-img curtain-char-right">
+            </div>
+          </div>
+          <h2 class="curtain-prompt-title handwriting" id="curtainPromptTitle">Ready to open your birthday cloth, Laluuuu?</h2>
+          <p class="curtain-prompt-sub">Your besties are pulling the curtain for you...</p>
+          <button type="button" class="open-cloth-btn" id="openCurtainBtn">
+            Open Cloth ✨
+          </button>
+        </div>
+
+        <!-- After Pulling Cloth Apart: Glowing "Here is your surprise!" Message -->
+        <div class="curtain-reveal-banner" id="curtainSurpriseBanner" aria-live="polite">
+          <span class="reveal-banner-pill">7 Years • 6 Surprises • Forever</span>
+          <h2 class="reveal-banner-title handwriting">Here is your surprise!</h2>
+          <p class="reveal-banner-sub">Happy 25th Birthday, Babeee! 💗</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
 
   <!-- Ambient Floating Canvas for Gentle Hearts, Petals & Fairy Dust -->
   <canvas id="floatingCanvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Top Navigation & 7-Surprise Progress Bar -->
+  <!-- Full-Screen Funny 3D Animated Moving & Dancing Character (Across Surprises Background) -->
+  <div id="surprisesDanceStage" class="surprises-dance-stage hidden" aria-hidden="true">
+    <div class="crew-actor" id="stageCrew1">
+      <span class="crew-speech-bubble" id="stageCrew1Bubble">Party time!! 💃</span>
+      <span class="crew-flip" id="stageCrew1Flip">
+        <span class="crew-anim mode-dance" id="stageCrew1Anim">
+          <img src="asserts/bestie3d_char_1.png" alt="" class="crew-img">
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation & 6-Surprise Progress Bar -->
   <header class="top-nav" role="banner">
     <div class="top-nav-container">
       <div class="nav-left">
-        <span class="journey-title handwriting">For My Babeee 💗</span>
+        <span class="journey-title handwriting">For My Babeee <span class="mini-emoji-icon" aria-hidden="true">💗</span></span>
       </div>
 
       <div class="nav-center">
-        <!-- Progress Indicator: Exactly 7 Tiny Hearts -->
+        <!-- Progress Indicator: 6 Tiny Hearts -->
         <div class="progress-pill" id="progressPill" aria-live="polite" aria-label="Surprise progress">
           <div class="progress-hearts-wrap">
             <span class="progress-heart active" data-step="1" title="Surprise 1">🤍</span>
@@ -306,9 +441,8 @@
             <span class="progress-heart" data-step="4" title="Surprise 4">🤍</span>
             <span class="progress-heart" data-step="5" title="Surprise 5">🤍</span>
             <span class="progress-heart" data-step="6" title="Surprise 6">🤍</span>
-            <span class="progress-heart" data-step="7" title="Surprise 7">🤍</span>
           </div>
-          <span class="progress-text" id="progressText">Surprise 1 of 7</span>
+          <span class="progress-text" id="progressText">Surprise 1 of 6</span>
         </div>
       </div>
     </div>
@@ -339,13 +473,13 @@
 
           <div class="opening-name-ribbon">
             <span class="ribbon-bow" aria-hidden="true">🎀</span>
-            <span>Made with Love for <strong>Lalasa</strong> • 25th Birthday</span>
+            <span>Made with Love for <strong>Laluuuu</strong> • 25th Birthday</span>
           </div>
 
           <p class="hero-eyebrow handwriting">a tiny handmade world just for you</p>
           <h1 class="hero-title">
             Happy 25th Birthday, <br class="title-break" />
-            <span class="hero-name-highlight">Lalasa!</span>
+            <span class="hero-name-highlight">Laluuuu!</span>
             <span class="heart-pulse">🎂</span>
           </h1>
           <p class="hero-subheading handwriting">
@@ -354,7 +488,7 @@
 
           <!-- Featured Birthday Wishes Card -->
           <div class="opening-wishes-banner">
-            <p class="opening-wishes-heading handwriting">Warmest Birthday Wishes, Lalasa 💌</p>
+            <p class="opening-wishes-heading handwriting">Warmest Birthday Wishes, Laluuuu 💌</p>
             <p class="opening-wishes-text">
               May your 25th year bring soft mornings, endless laughter, brightest dreams, and every happiness your heart can hold. Seven years of knowing you has been the sweetest gift — you deserve all the magic in the universe, Babeee!
             </p>
@@ -363,7 +497,7 @@
           <!-- Live Birthday Countdown to December 24, 2026 -->
           <div class="mini-countdown-card scrapbook-card" id="countdownCard">
             <div class="mini-countdown-header">
-              <span class="countdown-eyebrow handwriting">Counting down to Lalasa's Big 25th Day</span>
+              <span class="countdown-eyebrow handwriting">Counting down to Laluuuu's Big 25th Day</span>
               <p class="countdown-target-date">December 24, 2026</p>
             </div>
 
@@ -388,7 +522,7 @@
 
             <div id="countdownCelebration" class="countdown-celebration hidden" role="status">
               <span class="celebration-sparkles">🎂</span>
-              <h3 class="celebration-title">It’s your day, Lalasa! Happy 25th Birthday, Babeee!</h3>
+              <h3 class="celebration-title">It’s your day, Laluuuu! Happy 25th Birthday, Babeee!</h3>
               <p class="celebration-text">Today is all about you, my favorite human in the entire universe!</p>
             </div>
             
@@ -408,10 +542,10 @@
           <!-- Unfolded Letter Content (Revealed on click) -->
           <div class="unfolded-letter-card scrapbook-paper hidden" id="surprise1Letter">
             <div class="washi-tape washi-top"></div>
-            <p class="letter-opener handwriting">Heyyyy Lalasa, my Babeee! 💗</p>
+            <p class="letter-opener handwriting">Heyyyy Laluuuu, my Babeee! <span class="mini-emoji-icon" aria-hidden="true">💗</span></p>
             <div class="letter-body-text">
               <p>Guess whattt? I made a tiny little world just for you!</p>
-              <p class="letter-highlight">Happy 25th Birthday, Lalasa! 🎂</p>
+              <p class="letter-highlight">Happy 25th Birthday, Laluuuu! <span class="mini-emoji-icon" aria-hidden="true">🎂</span></p>
               <p>Seven years of friendship, so many little moments, so much laughter, and a person who became such a special part of my life.</p>
               <p>Today is all about you, Nana. So get comfortable, open your little gift, and let me remind you how precious you are to me.</p>
               <p class="letter-sweet-end handwriting">Ready, Babeee? 🤍</p>
@@ -448,7 +582,7 @@
             “Seven years of friendship, and you still feel like home, Babeee. 🤍”
           </p>
           <p class="section-subquote handwriting">
-            “16 unforgettable memories with Lalasa, my Babeee.”
+            “16 unforgettable memories with Laluuuu, my Babeee.”
           </p>
           <p class="section-desc">
             All 16 of our real photos are framed in handmade vintage polaroids below! Click any photo to zoom in and relive the memory. You can also replace or reset photos anytime.
@@ -875,7 +1009,7 @@
 
         <div class="stage-footer-action text-center">
           <button type="button" class="btn-primary" id="toStage3Btn">
-            <span>Next Surprise: Our Little Nicknames →</span>
+            <span>Next Surprise: Nicknames &amp; Why You're Special →</span>
           </button>
         </div>
 
@@ -883,85 +1017,177 @@
     </section>
 
     <!-- ======================================================================
-         SURPRISE 3 — OUR LITTLE NICKNAMES 🎀
+         SURPRISE 3 — OUR LITTLE NICKNAMES & WHY YOU ARE SO SPECIAL 🎀🌸
+         (Unified Two-Chapter Keepsake Design)
          ====================================================================== -->
-    <section class="stage-panel" id="stage3" aria-label="Surprise 3: Our Little Nicknames">
-      <div class="container language-container">
+    <section class="stage-panel" id="stage3" aria-label="Surprise 3: Our Little Nicknames and Why You Are So Special">
+      <div class="container combined-stage3-container">
         
         <div class="section-header text-center">
-          <span class="section-subtitle handwriting">The sweet names that mean the world</span>
-          <h2 class="section-title">Our Little Nicknames</h2>
+          <span class="section-subtitle handwriting">Two sweet chapters wrapped in one</span>
+          <h2 class="section-title">Our Little Nicknames &amp; Why You Are So Special</h2>
           <p class="section-quote handwriting">
-            “No matter what I call you, Babeee, you will always be my favorite person. 💗”
-          </p>
-          <p class="section-desc">
-            Tap each pastel card below to flip it over and reveal its secret message:
+            “No matter what I call you — Babeee, Ammayi, Nana, or Bangaram — you hold a million special reasons in my heart. 💗”
           </p>
         </div>
 
-        <!-- 4 Flip/Reveal Nickname Cards -->
-        <div class="nickname-cards-grid" role="region" aria-label="Our Special Nicknames">
-          
-          <!-- Card 1: BABEEE -->
-          <div class="flip-card" id="cardBabeee" tabindex="0" role="button" aria-expanded="false">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <span class="card-front-icon">🧸</span>
-                <h3 class="card-front-title handwriting">BABEEE</h3>
-                <span class="card-front-tap">Tap to flip</span>
+        <!-- Chapter I: Our Little Nicknames (4 Flip Cards) -->
+        <div class="combined-chapter-block">
+          <div class="chapter-ribbon-header text-center">
+            <span class="chapter-pill handwriting">Chapter I • Our Little Nicknames</span>
+            <p class="section-desc">Tap each pastel card below to flip and reveal its secret message:</p>
+          </div>
+
+          <div class="nickname-cards-grid combined-nicknames-grid" role="region" aria-label="Our Special Nicknames">
+            <!-- Card 1: BABEEE -->
+            <div class="flip-card" id="cardBabeee" tabindex="0" role="button" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-front-icon">🧸</span>
+                  <h3 class="card-front-title handwriting">BABEEE</h3>
+                  <span class="card-front-tap">Tap to flip</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="card-back-tag handwriting">My Babeee ♡</span>
+                  <p class="card-back-quote">“My favorite person to annoy, laugh with, and love endlessly.”</p>
+                </div>
               </div>
-              <div class="flip-card-back">
-                <span class="card-back-tag handwriting">My Babeee ♡</span>
-                <p class="card-back-quote">“My favorite person to annoy, laugh with, and love endlessly.”</p>
+            </div>
+
+            <!-- Card 2: AMMAYI -->
+            <div class="flip-card" id="cardAmmayi" tabindex="0" role="button" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-front-icon">🌷</span>
+                  <h3 class="card-front-title handwriting">AMMAYI</h3>
+                  <span class="card-front-tap">Tap to flip</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="card-back-tag handwriting">My Ammayi ♡</span>
+                  <p class="card-back-quote">“A little word that carries so much of our bond and so many feelings.”</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: NANA -->
+            <div class="flip-card" id="cardNana" tabindex="0" role="button" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-front-icon">🕊️</span>
+                  <h3 class="card-front-title handwriting">NANA</h3>
+                  <span class="card-front-tap">Tap to flip</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="card-back-tag handwriting">My Nana ♡</span>
+                  <p class="card-back-quote">“A name that feels soft, close, and full of affection.”</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: BANGARAM -->
+            <div class="flip-card" id="cardBangaram" tabindex="0" role="button" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-front-icon">🤍</span>
+                  <h3 class="card-front-title handwriting">BANGARAM</h3>
+                  <span class="card-front-tap">Tap to flip</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="card-back-tag handwriting">My Bangaram ♡</span>
+                  <p class="card-back-quote">“A precious person who holds a special place in my heart.”</p>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Card 2: AMMAYI -->
-          <div class="flip-card" id="cardAmmayi" tabindex="0" role="button" aria-expanded="false">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <span class="card-front-icon">🌷</span>
-                <h3 class="card-front-title handwriting">AMMAYI</h3>
-                <span class="card-front-tap">Tap to flip</span>
+        <!-- Chapter Connector Divider -->
+        <div class="stage3-chapter-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-heart handwriting">♡ &amp; Six Reasons Why ♡</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <!-- Chapter II: Why You Are So Special (6 Expandable Cards) -->
+        <div class="combined-chapter-block">
+          <div class="chapter-ribbon-header text-center">
+            <span class="chapter-pill handwriting">Chapter II • Why You Are So Special</span>
+            <p class="section-desc">Click any reason below to open its heartfelt meaning:</p>
+          </div>
+
+          <div class="reasons-grid-6 combined-reasons-grid">
+            <!-- Reason 1 -->
+            <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="reason-header">
+                <span class="reason-num handwriting">01</span>
+                <h3 class="reason-title">You make ordinary moments feel special.</h3>
+                <span class="reason-toggle-icon">+</span>
               </div>
-              <div class="flip-card-back">
-                <span class="card-back-tag handwriting">My Ammayi ♡</span>
-                <p class="card-back-quote">“A little word that carries so much of our bond and so many feelings.”</p>
+              <div class="reason-body">
+                <p>“Even the smallest things can become beautiful memories when you are part of them.”</p>
+              </div>
+            </div>
+
+            <!-- Reason 2 -->
+            <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="reason-header">
+                <span class="reason-num handwriting">02</span>
+                <h3 class="reason-title">You are part of my seven-year story.</h3>
+                <span class="reason-toggle-icon">+</span>
+              </div>
+              <div class="reason-body">
+                <p>“Seven years of friendship is a little world of its own, and I am grateful we share it.”</p>
+              </div>
+            </div>
+
+            <!-- Reason 3 -->
+            <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="reason-header">
+                <span class="reason-num handwriting">03</span>
+                <h3 class="reason-title">You have your own special place in my heart.</h3>
+                <span class="reason-toggle-icon">+</span>
+              </div>
+              <div class="reason-body">
+                <p>“You never have to be compared with anyone else to be important. You matter to me in your own beautiful way.”</p>
+              </div>
+            </div>
+
+            <!-- Reason 4 -->
+            <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="reason-header">
+                <span class="reason-num handwriting">04</span>
+                <h3 class="reason-title">You are someone I treasure.</h3>
+                <span class="reason-toggle-icon">+</span>
+              </div>
+              <div class="reason-body">
+                <p>“Our friendship means more to me than a single birthday message could ever explain.”</p>
+              </div>
+            </div>
+
+            <!-- Reason 5 -->
+            <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="reason-header">
+                <span class="reason-num handwriting">05</span>
+                <h3 class="reason-title">You are part of so many memories I cherish.</h3>
+                <span class="reason-toggle-icon">+</span>
+              </div>
+              <div class="reason-body">
+                <p>“From the little moments to the unforgettable ones, our story is something I hold close.”</p>
+              </div>
+            </div>
+
+            <!-- Reason 6 -->
+            <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="reason-header">
+                <span class="reason-num handwriting">06</span>
+                <h3 class="reason-title">I hope our story continues for many years.</h3>
+                <span class="reason-toggle-icon">+</span>
+              </div>
+              <div class="reason-body">
+                <p>“Seven years behind us, and so many beautiful possibilities ahead of us, Babeee.”</p>
               </div>
             </div>
           </div>
-
-          <!-- Card 3: NANA -->
-          <div class="flip-card" id="cardNana" tabindex="0" role="button" aria-expanded="false">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <span class="card-front-icon">🕊️</span>
-                <h3 class="card-front-title handwriting">NANA</h3>
-                <span class="card-front-tap">Tap to flip</span>
-              </div>
-              <div class="flip-card-back">
-                <span class="card-back-tag handwriting">My Nana ♡</span>
-                <p class="card-back-quote">“A name that feels soft, close, and full of affection.”</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4: BANGARAM -->
-          <div class="flip-card" id="cardBangaram" tabindex="0" role="button" aria-expanded="false">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <span class="card-front-icon">🤍</span>
-                <h3 class="card-front-title handwriting">BANGARAM</h3>
-                <span class="card-front-tap">Tap to flip</span>
-              </div>
-              <div class="flip-card-back">
-                <span class="card-back-tag handwriting">My Bangaram ♡</span>
-                <p class="card-back-quote">“A precious person who holds a special place in my heart.”</p>
-              </div>
-            </div>
-          </div>
-
         </div>
 
         <div class="stage-footer-action text-center">
@@ -1031,7 +1257,7 @@
 
           <div class="stage-footer-action text-center">
             <button type="button" class="btn-primary" id="toStage5Btn">
-              <span>Next Surprise: Why You Are So Special →</span>
+              <span>Next Surprise: Our Friendship Movie →</span>
             </button>
           </div>
         </div>
@@ -1040,109 +1266,9 @@
     </section>
 
     <!-- ======================================================================
-         SURPRISE 5 — WHY YOU ARE SO SPECIAL TO ME 🌸
+         SURPRISE 5 — OUR FRIENDSHIP MOVIE 🎬✨
          ====================================================================== -->
-    <section class="stage-panel" id="stage5" aria-label="Surprise 5: Why You Are So Special to Me">
-      <div class="container reasons-container">
-        
-        <div class="section-header text-center">
-          <span class="section-subtitle handwriting">A little reminder of who you are to me</span>
-          <h2 class="section-title">Six little reasons, but a million feelings, my Babeee. 💗</h2>
-          <p class="section-desc">
-            Click any card below to open its heartfelt meaning:
-          </p>
-        </div>
-
-        <!-- 6 Interactive Pastel Cards -->
-        <div class="reasons-grid-6">
-          
-          <!-- Reason 1 -->
-          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="reason-header">
-              <span class="reason-num handwriting">01</span>
-              <h3 class="reason-title">You make ordinary moments feel special.</h3>
-              <span class="reason-toggle-icon">+</span>
-            </div>
-            <div class="reason-body">
-              <p>“Even the smallest things can become beautiful memories when you are part of them.”</p>
-            </div>
-          </div>
-
-          <!-- Reason 2 -->
-          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="reason-header">
-              <span class="reason-num handwriting">02</span>
-              <h3 class="reason-title">You are part of my seven-year story.</h3>
-              <span class="reason-toggle-icon">+</span>
-            </div>
-            <div class="reason-body">
-              <p>“Seven years of friendship is a little world of its own, and I am grateful we share it.”</p>
-            </div>
-          </div>
-
-          <!-- Reason 3 -->
-          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="reason-header">
-              <span class="reason-num handwriting">03</span>
-              <h3 class="reason-title">You have your own special place in my heart.</h3>
-              <span class="reason-toggle-icon">+</span>
-            </div>
-            <div class="reason-body">
-              <p>“You never have to be compared with anyone else to be important. You matter to me in your own beautiful way.”</p>
-            </div>
-          </div>
-
-          <!-- Reason 4 -->
-          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="reason-header">
-              <span class="reason-num handwriting">04</span>
-              <h3 class="reason-title">You are someone I treasure.</h3>
-              <span class="reason-toggle-icon">+</span>
-            </div>
-            <div class="reason-body">
-              <p>“Our friendship means more to me than a single birthday message could ever explain.”</p>
-            </div>
-          </div>
-
-          <!-- Reason 5 -->
-          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="reason-header">
-              <span class="reason-num handwriting">05</span>
-              <h3 class="reason-title">You are part of so many memories I cherish.</h3>
-              <span class="reason-toggle-icon">+</span>
-            </div>
-            <div class="reason-body">
-              <p>“From the little moments to the unforgettable ones, our story is something I hold close.”</p>
-            </div>
-          </div>
-
-          <!-- Reason 6 -->
-          <div class="reason-expand-card scrapbook-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="reason-header">
-              <span class="reason-num handwriting">06</span>
-              <h3 class="reason-title">I hope our story continues for many years.</h3>
-              <span class="reason-toggle-icon">+</span>
-            </div>
-            <div class="reason-body">
-              <p>“Seven years behind us, and so many beautiful possibilities ahead of us, Babeee.”</p>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="stage-footer-action text-center">
-          <button type="button" class="btn-primary" id="toStage6Btn">
-            <span>Next Surprise: Our Friendship Movie →</span>
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SURPRISE 6 — OUR FRIENDSHIP MOVIE 🎬✨
-         ====================================================================== -->
-    <section class="stage-panel" id="stage6" aria-label="Surprise 6: Our Friendship Movie">
+    <section class="stage-panel" id="stage5" aria-label="Surprise 5: Our Friendship Movie">
       <div class="container finale-container">
         
         <div class="section-header text-center">
@@ -1166,7 +1292,7 @@
             <button type="button" id="movieFullscreenBtn" class="theatre-btn theatre-btn-right" aria-label="Fullscreen">
               <span>Fullscreen</span>
             </button>
-            <a href="asserts/lalasa_friendship_movie.mp4" download="Lalasa_Friendship_Movie.mp4" class="theatre-btn theatre-btn-download" title="Download this video to your device">
+            <a href="asserts/lalasa_friendship_movie.mp4" download="Laluuuu_Friendship_Movie.mp4" class="theatre-btn theatre-btn-download" title="Download this video to your device">
               <span>Save MP4</span>
             </a>
           </div>
@@ -1199,7 +1325,7 @@
         </div>
 
         <div class="stage-footer-action text-center">
-          <button type="button" class="btn-primary" id="toStage7Btn">
+          <button type="button" class="btn-primary" id="toStage6Btn">
             <span>One Last Surprise →</span>
           </button>
         </div>
@@ -1208,9 +1334,9 @@
     </section>
 
     <!-- ======================================================================
-         SURPRISE 7 — MY FOREVER PERSON 🤍 (The Grand Finale)
+         SURPRISE 6 — MY FOREVER PERSON 🤍 (The Grand Finale)
          ====================================================================== -->
-    <section class="stage-panel" id="stage7" aria-label="Surprise 7: My Forever Person">
+    <section class="stage-panel" id="stage6" aria-label="Surprise 6: My Forever Person">
       <div class="container finale-container">
         
         <div class="section-header text-center">
@@ -1227,8 +1353,8 @@
               <span class="stamp-text">DEC 24</span>
             </div>
 
-            <h3 class="letter-salutation handwriting">Happy 25th Birthday, Babeee! 🎂</h3>
-            <p class="letter-subsalutation handwriting">Happy Birthday, Lalasa.</p>
+            <h3 class="letter-salutation handwriting">Happy 25th Birthday, Babeee! <span class="mini-emoji-icon" aria-hidden="true">🎂</span></h3>
+            <p class="letter-subsalutation handwriting">Happy Birthday, Laluuuu.</p>
 
             <div class="letter-body">
               <p>Today is your day, and I wish I could put every beautiful feeling I have for you into words.</p>
@@ -1247,7 +1373,7 @@
               
               <p class="letter-highlight handwriting">25 years of being you, seven years of being us, and a lifetime of memories still to come.</p>
               
-              <p>Lalasa, you will always be my Babeee, my Nana, my Ammayi, and my Bangaram. You have your own special place in my heart, and I hope you never forget that.</p>
+              <p>Laluuuu, you will always be my Babeee, my Nana, my Ammayi, and my Bangaram. You have your own special place in my heart, and I hope you never forget that.</p>
               
               <p class="letter-sweet-wish handwriting">
                 Happy Birthday, my forever person. I love you endlessly, Babeee. 🥹🤍
@@ -1263,7 +1389,7 @@
           <aside class="finale-celebration-panel" aria-label="Birthday Celebration Tribute">
             <div class="finale-cake-card scrapbook-card text-center">
               <div class="washi-tape washi-center"></div>
-              <span class="cake-card-eyebrow handwriting">25 Glowing Wishes for Lalasa</span>
+              <span class="cake-card-eyebrow handwriting">25 Glowing Wishes for Laluuuu</span>
 
               <!-- Gorgeous Vintage Coquette 25th Birthday Cake Portrait (Interactive Tap) -->
               <div class="finale-cake-portrait">
@@ -1292,11 +1418,11 @@
                 <span class="orbit-star star-6">✦</span>
                 <span class="orbit-star star-7">✦</span>
               </div>
-              <p class="orbit-caption handwriting">7 Years • 7 Surprises • Forever</p>
+              <p class="orbit-caption handwriting">7 Years • 6 Surprises • Forever</p>
             </div>
 
             <div class="end-screen-banner text-center">
-              <h4 class="banner-main handwriting">Made with love, just for you, Lalasa. 💗</h4>
+              <h4 class="banner-main handwriting">Made with love, just for you, Laluuuu. <span class="mini-emoji-icon" aria-hidden="true">💗</span></h4>
               <p class="banner-sub">Seven years down, forever to go. Happy 25th Birthday, my Babeee!</p>
             </div>
 
@@ -1311,7 +1437,7 @@
               </button>
 
               <button type="button" class="btn-primary finale-btn" id="restartAllSurprisesBtn">
-                <span>Start All Seven Surprises Again</span>
+                <span>Start All Six Surprises Again</span>
               </button>
             </div>
           </aside>
@@ -1325,7 +1451,7 @@
   <!-- Sweet Friendship Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-content text-center">
-      <div class="footer-decor handwriting">7 Years, 7 Surprises, One Forever Person</div>
+      <div class="footer-decor handwriting">7 Years, 6 Surprises, One Forever Person</div>
       <p class="footer-title">Happy 25th Birthday, Babeee!</p>
       <p class="footer-quote">
         “True friends are never apart, maybe in distance but never in heart.”
@@ -1334,7 +1460,7 @@
         <span>♡</span>
       </div>
       <p class="footer-copyright">
-        December 24, 2026 • Made with endless love for Lalasa, my Babeee.
+        December 24, 2026 • Made with endless love for Laluuuu, my Babeee.
       </p>
     </div>
   </footer>
